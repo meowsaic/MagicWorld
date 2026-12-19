@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="SpellTargetDef" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/slice_v1/ui/ui_spell_icon_alohomora_12x12.png" id="1_fqcvo"]
+[ext_resource type="Script" path="res://resources/targets/spell_target_def.gd" id="2_1xrsa"]
+
+[resource]
+script = ExtResource("2_1xrsa")
+id = &"cp3_gate"
+room_id = &"hidden_passage"
+hit_rect = Rect2(900, 128, 72, 168)
+accepted_spell_id = &"alohomora"
+required_tags = Array[StringName]([&"unlock"])
+requires_flag = &""
+solved_flag = &"cp3_gate"
+locks_input_on_solve = false
+inert_when_solved = true
+cue_color = Color(0.776471, 0.317647, 0.592157, 1)
+cue_icon = ExtResource("1_fqcvo")
+cue_pos = Vector2(936, 214)
+float_anchor = Vector2(936, 122)
+prompt_anchor = Vector2(936, 112)
+interact_x = 908.0
+inspect_radius_px = 56.0
+interact_priority = 0.0
+prompt_verb_key = "prompt.inspect"
+inspect_text_key = "target.cp3_gate.inspect"
+solved_inspect_text_key = "target.cp3_gate.inspect_solved"
+blocked_inspect_text_key = ""
+fail_text_keys = {
+"leviosa": "target.cp3_gate.fail.leviosa",
+"lumos": "target.cp3_gate.fail.lumos"
+}
+default_fail_text_key = ""
+out_of_range_text_key = "spell.out_of_range"
+solved_lines = {}
+retry_nudge_after = 3
+max_nudge = 2
+push_back_px = 0.0
+display_name_key = ""

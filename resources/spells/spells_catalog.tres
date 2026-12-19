@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="SpellCatalog" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://resources/spells/spell_catalog.gd" id="1_207cu"]
+[ext_resource type="Script" path="res://resources/spells/spell_def.gd" id="2_m2un2"]
+[ext_resource type="Resource" path="res://resources/spells/lumos.tres" id="3_nht5n"]
+[ext_resource type="Resource" path="res://resources/spells/leviosa.tres" id="4_h5lw3"]
+[ext_resource type="Resource" path="res://resources/spells/alohomora.tres" id="5_82b1r"]
+
+[resource]
+script = ExtResource("1_207cu")
+spells = Array[ExtResource("2_m2un2")]([ExtResource("3_nht5n"), ExtResource("4_h5lw3"), ExtResource("5_82b1r")])
+ring_order = Array[StringName]([&"lumos", &"leviosa", &"alohomora"])

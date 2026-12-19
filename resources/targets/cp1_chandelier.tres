@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="SpellTargetDef" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/slice_v1/ui/ui_spell_icon_leviosa_12x12.png" id="1_y8x65"]
+[ext_resource type="Script" path="res://resources/targets/spell_target_def.gd" id="2_mh5j7"]
+
+[resource]
+script = ExtResource("2_mh5j7")
+id = &"cp1_chandelier"
+room_id = &"corridor"
+hit_rect = Rect2(626, 180, 100, 116)
+accepted_spell_id = &"leviosa"
+required_tags = Array[StringName]([&"lift"])
+requires_flag = &""
+solved_flag = &"cp1_chandelier"
+locks_input_on_solve = false
+inert_when_solved = false
+cue_color = Color(0.45098, 0.745098, 0.827451, 1)
+cue_icon = ExtResource("1_y8x65")
+cue_pos = Vector2(676, 236)
+float_anchor = Vector2(676, 176)
+prompt_anchor = Vector2(676, 176)
+interact_x = 676.0
+inspect_radius_px = 58.0
+interact_priority = 4.0
+prompt_verb_key = "prompt.inspect"
+inspect_text_key = "target.cp1_chandelier.inspect"
+solved_inspect_text_key = "target.cp1_chandelier.inspect_solved"
+blocked_inspect_text_key = ""
+fail_text_keys = {
+"alohomora": "target.cp1_chandelier.fail.alohomora",
+"lumos": "target.cp1_chandelier.fail.lumos"
+}
+default_fail_text_key = ""
+out_of_range_text_key = "spell.out_of_range"
+solved_lines = {
+"leviosa": "target.cp1_chandelier.solved.leviosa"
+}
+retry_nudge_after = 3
+max_nudge = 2
+push_back_px = 0.0
+display_name_key = ""

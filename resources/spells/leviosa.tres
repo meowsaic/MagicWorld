@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SpellDef" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/slice_v1/ui/ui_spell_icon_leviosa_12x12.png" id="1_febc3"]
+[ext_resource type="Script" path="res://resources/spells/spell_def.gd" id="2_ew44u"]
+
+[resource]
+script = ExtResource("2_ew44u")
+id = &"leviosa"
+internal_codename = "Leviosa"
+display_name_key = "spell.leviosa.name"
+caption_key = "spell.leviosa.caption"
+color_main = Color(0.45098, 0.745098, 0.827451, 1)
+color_soft = Color(0.643137, 0.866667, 0.858824, 1)
+color_dark = Color(0.235294, 0.368627, 0.545098, 1)
+icon = ExtResource("1_febc3")
+target_tags = Array[StringName]([&"lift", &"heavy"])
+orb_speed = 420.0
+range_px = 260.0
+windup_s = 0.15
+cooldown_s = 0.45
+hit_fx_key = &"fx_leviosa_field"
+fizzle_fx_key = &"fx_fizzle"
+orb_color_key = "cyan"
+miss_text_key = "spell.miss_not_liftable"
+ring_slot = 1
+show_in_ring = true
+cast_sfx_key = ""
+hit_sfx_key = ""
+max_hits = 1

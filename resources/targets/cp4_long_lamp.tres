@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="SpellTargetDef" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/slice_v1/ui/ui_spell_icon_lumos_12x12.png" id="1_jxieu"]
+[ext_resource type="Script" path="res://resources/targets/spell_target_def.gd" id="2_yr41b"]
+
+[resource]
+script = ExtResource("2_yr41b")
+id = &"cp4_long_lamp"
+room_id = &"old_lamp_room"
+hit_rect = Rect2(508, 182, 44, 112)
+accepted_spell_id = &"lumos"
+required_tags = Array[StringName]([&"light"])
+requires_flag = &"talked_nora"
+solved_flag = &"ending"
+locks_input_on_solve = true
+inert_when_solved = true
+cue_color = Color(0.870588, 0.619608, 0.254902, 1)
+cue_icon = ExtResource("1_jxieu")
+cue_pos = Vector2(530, 206)
+float_anchor = Vector2(530, 170)
+prompt_anchor = Vector2(530, 160)
+interact_x = 530.0
+inspect_radius_px = 48.0
+interact_priority = 0.0
+prompt_verb_key = "prompt.inspect"
+inspect_text_key = "target.cp4_long_lamp.inspect"
+solved_inspect_text_key = "target.cp4_long_lamp.inspect_solved"
+blocked_inspect_text_key = "target.cp4_long_lamp.blocked_inspect"
+fail_text_keys = {
+"alohomora": "target.cp4_long_lamp.fail.alohomora",
+"leviosa": "target.cp4_long_lamp.fail.leviosa"
+}
+default_fail_text_key = ""
+out_of_range_text_key = "spell.out_of_range"
+solved_lines = {}
+retry_nudge_after = 3
+max_nudge = 2
+push_back_px = 0.0
+display_name_key = ""

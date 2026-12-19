@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RoomDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_def.gd" id="1_sug6q"]
+
+[resource]
+script = ExtResource("1_sug6q")
+id = &"common_room"
+scene_path = "res://scenes/rooms/room_common_room.tscn"
+width_px = 640.0
+camera_mode = &"fixed"
+camera_y = 180.0
+walk_line_y = 294.0
+floor_y = 244.0
+walk_speed = 76.0
+spawns = {
+"from_corridor": Vector2(560, 294),
+"start": Vector2(250, 294)
+}
+ambient = &"normal"
+fade_out_s = 0.2
+fade_in_s = 0.2
+display_name_key = ""

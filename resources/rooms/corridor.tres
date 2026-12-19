@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="RoomDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_def.gd" id="1_fpt1f"]
+
+[resource]
+script = ExtResource("1_fpt1f")
+id = &"corridor"
+scene_path = "res://scenes/rooms/room_corridor.tscn"
+width_px = 960.0
+camera_mode = &"follow"
+camera_y = 180.0
+walk_line_y = 294.0
+floor_y = 244.0
+walk_speed = 76.0
+spawns = {
+"from_common_room": Vector2(88, 294),
+"from_passage": Vector2(896, 294)
+}
+ambient = &"normal"
+fade_out_s = 0.2
+fade_in_s = 0.2
+display_name_key = ""

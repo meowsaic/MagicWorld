@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="SpellDef" load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/slice_v1/ui/ui_spell_icon_lumos_12x12.png" id="1_2vxkk"]
+[ext_resource type="Script" path="res://resources/spells/spell_def.gd" id="2_q11vk"]
+
+[resource]
+script = ExtResource("2_q11vk")
+id = &"lumos"
+internal_codename = "Lumos"
+display_name_key = "spell.lumos.name"
+caption_key = "spell.lumos.caption"
+color_main = Color(0.870588, 0.619608, 0.254902, 1)
+color_soft = Color(0.909804, 0.756863, 0.439216, 1)
+color_dark = Color(0.745098, 0.466667, 0.168627, 1)
+icon = ExtResource("1_2vxkk")
+target_tags = Array[StringName]([&"light", &"reveal_dark"])
+orb_speed = 420.0
+range_px = 260.0
+windup_s = 0.15
+cooldown_s = 0.45
+hit_fx_key = &"fx_lumos_burst"
+fizzle_fx_key = &"fx_fizzle"
+orb_color_key = "gold"
+miss_text_key = ""
+ring_slot = 0
+show_in_ring = true
+cast_sfx_key = ""
+hit_sfx_key = ""
+max_hits = 1

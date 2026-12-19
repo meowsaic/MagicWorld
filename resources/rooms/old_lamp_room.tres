@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="RoomDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://resources/rooms/room_def.gd" id="1_xxsrl"]
+
+[resource]
+script = ExtResource("1_xxsrl")
+id = &"old_lamp_room"
+scene_path = "res://scenes/rooms/room_old_lamp_room.tscn"
+width_px = 640.0
+camera_mode = &"fixed"
+camera_y = 180.0
+walk_line_y = 294.0
+floor_y = 244.0
+walk_speed = 76.0
+spawns = {
+"from_passage": Vector2(64, 294)
+}
+ambient = &"normal"
+fade_out_s = 0.2
+fade_in_s = 0.2
+display_name_key = ""

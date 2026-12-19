@@ -1,0 +1,3239 @@
+{
+  "pack": "vertical_slice_assets_v1",
+  "project": "MagicWorld vertical slice — 「第三幅挂毯之后」",
+  "version": "1.0.0",
+  "date": "2026-12-19",
+  "style_direction": "烛影石堡 / Candleshade Keep",
+  "source_design": "/trae/shared/agv2_6ce449ab992e2653d5f244e38301477e47efc748/vertical_slice/design.md (sections 2–5)",
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "tile_grid": 16,
+    "ui_grid": 8,
+    "character_visual": [
+      32,
+      48
+    ],
+    "character_collision": [
+      20,
+      12
+    ],
+    "ground_walk_line_y": 294,
+    "floor_top_y": 244,
+    "anchor_convention": "anchor_px_in_image = pixel inside the cropped PNG; scene placement/baseline in 640×360 canvas given in notes/foot_baseline_y_scene. Character/Nora foot baseline row is local y=47 → scene y=294."
+  },
+  "palette": {
+    "name": "Apollo",
+    "colors_total": 46,
+    "colors_used": 35,
+    "colors_used_hex": [
+      "#10141f",
+      "#151d28",
+      "#172038",
+      "#1e1d39",
+      "#202e37",
+      "#241527",
+      "#253a5e",
+      "#341c27",
+      "#394a50",
+      "#3c5e8b",
+      "#411d31",
+      "#4d2b32",
+      "#4f8fba",
+      "#577277",
+      "#602c2c",
+      "#73bed3",
+      "#752438",
+      "#7a367b",
+      "#7a4841",
+      "#819796",
+      "#a23e8c",
+      "#a4dddb",
+      "#a53030",
+      "#a8b5b2",
+      "#ad7757",
+      "#be772b",
+      "#c09473",
+      "#c65197",
+      "#c7cfcc",
+      "#d7b594",
+      "#de9e41",
+      "#df84a5",
+      "#e7d5b3",
+      "#e8c170",
+      "#ebede9"
+    ],
+    "unused_hex": [
+      "#090a14",
+      "#19332d",
+      "#25562e",
+      "#402751",
+      "#468232",
+      "#75a743",
+      "#884b2b",
+      "#a8ca58",
+      "#cf573c",
+      "#d0da91",
+      "#da863e"
+    ],
+    "all_palette_exact": true,
+    "binary_alpha": true,
+    "no_antialiasing": true,
+    "pure_black_090a14_px_opaque": 0
+  },
+  "preview": {
+    "file": "preview_assets_sheet.png",
+    "size": [
+      1600,
+      2498
+    ],
+    "mode": "RGB",
+    "note": "Contact sheet: props/decals 2×, Nora 3×, FX 1× (640×360 V8 room overlays not expanded), UI 1×/2×. Background #172038."
+  },
+  "directories": {
+    "props": "E1–E14, E17 environment props/decals (RGBA, binary alpha)",
+    "characters": "E12 Nora 32×48: 4 idle frames + 2 talk frames",
+    "fx": "V1–V9 spell FX, light bands, candle flame, night veil, dust motes",
+    "ui": "U1–U8 UI components, overlays, icons, cursor, markers"
+  },
+  "naming_convention": "lowercase snake_case: <type>_<name>[_<state/variant>][_<frame>]_<WxH>.png; frame numbers two digits for >=3 frames; color variants use gold/cyan/magenta (warm/cool/arcane).",
+  "suggested_layers": {
+    "bottom→top": [
+      "world.wall_decals (carving, chalk)",
+      "world.decor_back (hidden arch)",
+      "world.props_ceiling (hook, hung chandelier)",
+      "world.props (doors, gate, tapestry, fallen chandelier, sconce, lamp rack/shelf/long lamp, glove)",
+      "world.actors (Nora, y-sort foot baseline y=294)",
+      "world.spells_fx (orb/burst/field/rings/fizzle)",
+      "world.fx_front (candle flame, light bands, dust motes)",
+      "world.fx_back (night veil target layer)",
+      "ui.prompt / ui.cursor / ui.spell_ring / ui.floating_text / ui.overlay (letter, dialogue, pause, result)"
+    ],
+    "note": "UI panels are fully opaque inside panel bounds (binary alpha); all sprites/fx transparent outside silhouette. Light bands are pre-mixed hard-edge 3-band palette PNGs, use normal alpha, not additive/screen."
+  },
+  "asset_groups": [
+    {
+      "id": "E1",
+      "name": "prop_door_oak",
+      "name_zh": "橡木门（走廊门 / 回程门）",
+      "category": "prop",
+      "design_ref": "E1",
+      "size": [
+        56,
+        112
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        28,
+        111
+      ],
+      "foot_baseline_y_scene": 244,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 2,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "closed",
+        "open_optional"
+      ],
+      "files": [
+        {
+          "file": "props/prop_door_oak_56x112.png",
+          "size": [
+            56,
+            112
+          ],
+          "slot": "closed"
+        },
+        {
+          "file": "props/prop_door_oak_open_56x112.png",
+          "size": [
+            56,
+            112
+          ],
+          "slot": "open_optional"
+        }
+      ],
+      "priority": "P0",
+      "notes": "56×112；橡木门扇 + 石框 + 黄铜把手；closed 1 帧 + 可选 open 1 帧；scene anchor (580,132)–(636,244)。"
+    },
+    {
+      "id": "E2",
+      "name": "prop_tapestry_old",
+      "name_zh": "第三幅旧挂毯（原创「灯与星」纹样，2 帧轻摆）",
+      "category": "prop",
+      "design_ref": "E2",
+      "size": [
+        64,
+        208
+      ],
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        32,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 2,
+      "animation_frame_count": 2,
+      "fps_recommended": 2.0,
+      "slots": [
+        "sway_01",
+        "sway_02"
+      ],
+      "files": [
+        {
+          "file": "props/prop_tapestry_old_sway_01_64x208.png",
+          "size": [
+            64,
+            208
+          ],
+          "slot": "sway_01"
+        },
+        {
+          "file": "props/prop_tapestry_old_sway_02_64x208.png",
+          "size": [
+            64,
+            208
+          ],
+          "slot": "sway_02"
+        }
+      ],
+      "priority": "P0",
+      "notes": "64×208；原创「灯与星」纹样；2 帧轻摆循环（建议 2fps / 0.5s·帧）；底边停在走线上方 6px；场景位置 (864,80)。"
+    },
+    {
+      "id": "E3",
+      "name": "prop_arch_hidden",
+      "name_zh": "挂毯后的隐藏暗拱",
+      "category": "prop",
+      "design_ref": "E3",
+      "size": [
+        56,
+        132
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        28,
+        131
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.decor_back",
+      "outline": "none (environment/decal)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "default"
+      ],
+      "files": [
+        {
+          "file": "props/prop_arch_hidden_56x132.png",
+          "size": [
+            56,
+            132
+          ],
+          "slot": "default"
+        }
+      ],
+      "priority": "P0",
+      "notes": "56×132；石框 + 深蓝内部（不用纯黑）+ 6px 磨损门槛；环境资产无描边；场景位置 (868,162)。"
+    },
+    {
+      "id": "E4",
+      "name": "prop_chandelier_fallen",
+      "name_zh": "坠落的黄铜三烛吊灯（地面态）",
+      "category": "prop",
+      "design_ref": "E4",
+      "size": [
+        84,
+        110
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        42,
+        109
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "fallen"
+      ],
+      "files": [
+        {
+          "file": "props/prop_chandelier_fallen_84x110.png",
+          "size": [
+            84,
+            110
+          ],
+          "slot": "fallen"
+        }
+      ],
+      "priority": "P0",
+      "notes": "84×110；倒地铜环 + 三烛座 + 链条；青蓝羽纹与呼吸微光已烘焙；碰撞矩形 x=630–724,y=196–294；场景占位 (634,184)。"
+    },
+    {
+      "id": "E5",
+      "name": "prop_chandelier_hung",
+      "name_zh": "挂回的黄铜三烛吊灯（悬挂态）",
+      "category": "prop",
+      "design_ref": "E5",
+      "size": [
+        64,
+        112
+      ],
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        32,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.props_ceiling",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "hung"
+      ],
+      "files": [
+        {
+          "file": "props/prop_chandelier_hung_64x112.png",
+          "size": [
+            64,
+            112
+          ],
+          "slot": "hung"
+        }
+      ],
+      "priority": "P0",
+      "notes": "64×112；链条顶为锚点；三烛焰用 V6 叠加；悬挂位置 (644,66)–(708,178)。",
+      "flame_sockets_px": {
+        "left": [
+          12.5,
+          41
+        ],
+        "center": [
+          31.5,
+          23
+        ],
+        "right": [
+          50.5,
+          41
+        ]
+      }
+    },
+    {
+      "id": "E6",
+      "name": "prop_ceiling_hook",
+      "name_zh": "天花吊钩（带青蓝羽纹与呼吸高亮叠层）",
+      "category": "prop",
+      "design_ref": "E6",
+      "size": [
+        20,
+        24
+      ],
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        10,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.props_ceiling",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 2,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "base",
+        "cue_glow_overlay"
+      ],
+      "files": [
+        {
+          "file": "props/prop_ceiling_hook_20x24.png",
+          "size": [
+            20,
+            24
+          ],
+          "slot": "base"
+        },
+        {
+          "file": "props/prop_ceiling_hook_glow_20x24.png",
+          "size": [
+            20,
+            24
+          ],
+          "slot": "cue_glow_overlay"
+        }
+      ],
+      "priority": "P0",
+      "notes": "20×24；顶板锚点；中心 x=676,y=48–72；cue_glow_overlay 为青蓝呼吸高亮 1 帧叠层。"
+    },
+    {
+      "id": "E7",
+      "name": "prop_sconce",
+      "name_zh": "旧壁灯（空 / 燃 2 态）",
+      "category": "prop",
+      "design_ref": "E7",
+      "size": [
+        24,
+        44
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        12,
+        22
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.wall_decor",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 2,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "empty",
+        "lit"
+      ],
+      "files": [
+        {
+          "file": "props/prop_sconce_empty_24x44.png",
+          "size": [
+            24,
+            44
+          ],
+          "slot": "empty"
+        },
+        {
+          "file": "props/prop_sconce_lit_24x44.png",
+          "size": [
+            24,
+            44
+          ],
+          "slot": "lit"
+        }
+      ],
+      "priority": "P0",
+      "notes": "24×44；背板中心为锚点；场景中心 (432,172)；lit 帧含三烛焰，可再叠 V8 暖金光带。"
+    },
+    {
+      "id": "E8",
+      "name": "decal_carving",
+      "name_zh": "墙面凿刻「……照暗处……」",
+      "category": "decal",
+      "design_ref": "E8",
+      "size": [
+        48,
+        16
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.wall_decals",
+      "outline": "none (environment/decal)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "default"
+      ],
+      "files": [
+        {
+          "file": "props/decal_carving_48x16.png",
+          "size": [
+            48,
+            16
+          ],
+          "slot": "default"
+        }
+      ],
+      "priority": "P0",
+      "notes": "48×16；暖金 1px 凿痕 + 深色刻槽；采用 12px 像素字「照暗处」加两端凿点表现省略号；场景位置 (380,150)。"
+    },
+    {
+      "id": "E9",
+      "name": "decal_chalk_clue",
+      "name_zh": "粉笔线索（淡痕 / 显现 2 态）",
+      "category": "decal",
+      "design_ref": "E9",
+      "size": [
+        160,
+        56
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.wall_decals",
+      "outline": "none (environment/decal)",
+      "frame_count": 2,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "faint_hidden",
+        "revealed"
+      ],
+      "files": [
+        {
+          "file": "props/decal_chalk_clue_faint_160x56.png",
+          "size": [
+            160,
+            56
+          ],
+          "slot": "faint_hidden"
+        },
+        {
+          "file": "props/decal_chalk_clue_revealed_160x56.png",
+          "size": [
+            160,
+            56
+          ],
+          "slot": "revealed"
+        }
+      ],
+      "priority": "P0",
+      "notes": "160×56；紫红三环纹 + 「旧锁不认钥匙，只认启闩咒。—— 诺拉」；faint 态仅灰蓝粉笔灰痕；场景位置 (576,152)。"
+    },
+    {
+      "id": "E10",
+      "name": "prop_old_gate",
+      "name_zh": "旧门（关/开 2 态 + 可分离锁牌 + 三环符纹 6 帧）",
+      "category": "prop",
+      "design_ref": "E10",
+      "size": [
+        64,
+        162
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        32,
+        161
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 9,
+      "animation_frame_count": 9,
+      "fps_recommended": 3.0,
+      "slots": [
+        "closed",
+        "open",
+        "lockplate_separate",
+        "rings_01",
+        "rings_02",
+        "rings_03",
+        "rings_04",
+        "rings_05",
+        "rings_06"
+      ],
+      "files": [
+        {
+          "file": "props/prop_old_gate_closed_64x162.png",
+          "size": [
+            64,
+            162
+          ],
+          "slot": "closed"
+        },
+        {
+          "file": "props/prop_old_gate_open_64x162.png",
+          "size": [
+            64,
+            162
+          ],
+          "slot": "open"
+        },
+        {
+          "file": "props/prop_old_gate_lockplate_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "lockplate_separate"
+        },
+        {
+          "file": "props/prop_old_gate_rings_01_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "rings_01"
+        },
+        {
+          "file": "props/prop_old_gate_rings_02_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "rings_02"
+        },
+        {
+          "file": "props/prop_old_gate_rings_03_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "rings_03"
+        },
+        {
+          "file": "props/prop_old_gate_rings_04_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "rings_04"
+        },
+        {
+          "file": "props/prop_old_gate_rings_05_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "rings_05"
+        },
+        {
+          "file": "props/prop_old_gate_rings_06_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "slot": "rings_06"
+        }
+      ],
+      "priority": "P0",
+      "notes": "门体 64×162 关/开 2 态；锁牌 28×36 可分离，位于门体局部 (18,64)；三环符纹 28×36 共 6 帧，2s/圈 → 3fps；场景位置 (904,132)，锁牌世界 (922,196)。",
+      "sub_assets": {
+        "lockplate": {
+          "file": "props/prop_old_gate_lockplate_28x36.png",
+          "size": [
+            28,
+            36
+          ],
+          "anchor_px_in_image": [
+            14,
+            18
+          ],
+          "offset_in_gate_px": [
+            18,
+            64
+          ]
+        },
+        "rings_overlay": {
+          "files": [
+            "props/prop_old_gate_rings_01_28x36.png",
+            "props/prop_old_gate_rings_02_28x36.png",
+            "props/prop_old_gate_rings_03_28x36.png",
+            "props/prop_old_gate_rings_04_28x36.png",
+            "props/prop_old_gate_rings_05_28x36.png",
+            "props/prop_old_gate_rings_06_28x36.png"
+          ],
+          "size": [
+            28,
+            36
+          ],
+          "frames": 6,
+          "fps": 3.0,
+          "anchor_px_in_image": [
+            14,
+            18
+          ],
+          "offset_in_gate_px": [
+            18,
+            64
+          ],
+          "slot_names": [
+            "rings_01",
+            "rings_02",
+            "rings_03",
+            "rings_04",
+            "rings_05",
+            "rings_06"
+          ]
+        }
+      }
+    },
+    {
+      "id": "E11",
+      "name": "prop_lamp_rack",
+      "name_zh": "暗廊旧灯架（空灯座与断灯芯）",
+      "category": "prop",
+      "design_ref": "E11",
+      "size": [
+        32,
+        56
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        16,
+        55
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "rack"
+      ],
+      "files": [
+        {
+          "file": "props/prop_lamp_rack_32x56.png",
+          "size": [
+            32,
+            56
+          ],
+          "slot": "rack"
+        }
+      ],
+      "priority": "P0",
+      "notes": "32×56；三只空灯座 + 断灯芯 + 空托盘；场景位置 (194,238)。"
+    },
+    {
+      "id": "E12",
+      "name": "char_nora",
+      "name_zh": "诺拉（原创角色：深色短发、琥珀围巾、旧灯室围裙）",
+      "category": "character",
+      "design_ref": "E12",
+      "size": [
+        32,
+        48
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        16,
+        47
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.actors (y-sort)",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 6,
+      "animation_frame_count": 6,
+      "fps_recommended": 8.0,
+      "slots": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04",
+        "talk_01",
+        "talk_02"
+      ],
+      "files": [
+        {
+          "file": "characters/char_nora_idle_01_32x48.png",
+          "size": [
+            32,
+            48
+          ],
+          "slot": "idle_01"
+        },
+        {
+          "file": "characters/char_nora_idle_02_32x48.png",
+          "size": [
+            32,
+            48
+          ],
+          "slot": "idle_02"
+        },
+        {
+          "file": "characters/char_nora_idle_03_32x48.png",
+          "size": [
+            32,
+            48
+          ],
+          "slot": "idle_03"
+        },
+        {
+          "file": "characters/char_nora_idle_04_32x48.png",
+          "size": [
+            32,
+            48
+          ],
+          "slot": "idle_04"
+        },
+        {
+          "file": "characters/char_nora_talk_01_32x48.png",
+          "size": [
+            32,
+            48
+          ],
+          "slot": "talk_01"
+        },
+        {
+          "file": "characters/char_nora_talk_02_32x48.png",
+          "size": [
+            32,
+            48
+          ],
+          "slot": "talk_02"
+        }
+      ],
+      "priority": "P0",
+      "notes": "32×48；面向左；idle 4 帧（呼吸/眨眼/围巾轻摆）建议 6–8fps；talk 2 帧建议 8–10fps；脚底中心锚点 (16,47)，场景脚底 (450,294)；1px 深色轮廓 (#10141f)。"
+    },
+    {
+      "id": "E13",
+      "name": "prop_long_lamp",
+      "name_zh": "长明灯（旧铜落地灯，暗 / 燃 2 态）",
+      "category": "prop",
+      "design_ref": "E13",
+      "size": [
+        36,
+        112
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        18,
+        111
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 2,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "unlit",
+        "lit"
+      ],
+      "files": [
+        {
+          "file": "props/prop_long_lamp_unlit_36x112.png",
+          "size": [
+            36,
+            112
+          ],
+          "slot": "unlit"
+        },
+        {
+          "file": "props/prop_long_lamp_lit_36x112.png",
+          "size": [
+            36,
+            112
+          ],
+          "slot": "lit"
+        }
+      ],
+      "priority": "P0",
+      "notes": "36×112；铜座 + 大玻璃罩；lit 帧含 3 档暖金火焰，可再叠 V8 暖金光带；场景位置 (512,182)，中心 x=530。"
+    },
+    {
+      "id": "E14",
+      "name": "prop_lamp_shelf",
+      "name_zh": "旧灯室灯架柜（8 盏小灯暗/亮 + 单灯点亮叠层）",
+      "category": "prop",
+      "design_ref": "E14",
+      "size": [
+        64,
+        140
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        32,
+        139
+      ],
+      "foot_baseline_y_scene": 290,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 3,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "unlit",
+        "lit_all",
+        "small_lamp_lit_overlay"
+      ],
+      "files": [
+        {
+          "file": "props/prop_lamp_shelf_64x140.png",
+          "size": [
+            64,
+            140
+          ],
+          "slot": "unlit"
+        },
+        {
+          "file": "props/prop_lamp_shelf_lit_64x140.png",
+          "size": [
+            64,
+            140
+          ],
+          "slot": "lit_all"
+        },
+        {
+          "file": "props/prop_lamp_small_lit_10x12.png",
+          "size": [
+            10,
+            12
+          ],
+          "slot": "small_lamp_lit_overlay"
+        }
+      ],
+      "priority": "P0",
+      "notes": "柜体 64×140；8 盏小灯位置见 lamp_slots_px（相对柜体左上，底边中心）；small_lamp_lit_overlay 10×12 可在各槽位按 0.15s 间隔依次叠加点亮；场景位置 (356,150)。",
+      "lamp_slots_px": [
+        {
+          "slot": "lamp_01",
+          "x": 16,
+          "base_y": 40
+        },
+        {
+          "slot": "lamp_02",
+          "x": 32,
+          "base_y": 40
+        },
+        {
+          "slot": "lamp_03",
+          "x": 48,
+          "base_y": 40
+        },
+        {
+          "slot": "lamp_04",
+          "x": 16,
+          "base_y": 73
+        },
+        {
+          "slot": "lamp_05",
+          "x": 32,
+          "base_y": 73
+        },
+        {
+          "slot": "lamp_06",
+          "x": 48,
+          "base_y": 73
+        },
+        {
+          "slot": "lamp_07",
+          "x": 23,
+          "base_y": 106
+        },
+        {
+          "slot": "lamp_08",
+          "x": 41,
+          "base_y": 106
+        }
+      ],
+      "small_lamp_overlay_anchor_px": [
+        5,
+        11
+      ]
+    },
+    {
+      "id": "E17",
+      "name": "prop_glove",
+      "name_zh": "诺拉的手套（旧门前地面，P1 可选，按需纳入）",
+      "category": "prop",
+      "design_ref": "E17",
+      "size": [
+        12,
+        10
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        6,
+        9
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.props",
+      "outline": "1px dark outline (#10141f)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "default"
+      ],
+      "files": [
+        {
+          "file": "props/prop_glove_12x10.png",
+          "size": [
+            12,
+            10
+          ],
+          "slot": "default"
+        }
+      ],
+      "priority": "P1",
+      "notes": "12×10；旧皮革手套 + 米色袖口 + 灯油渍；场景位置 (824,284)；设计文档列为 P1，但按本轮需求一并交付。"
+    },
+    {
+      "id": "V1",
+      "name": "fx_spell_orb",
+      "name_zh": "咒语光球 + 拖尾（三色共用，按色板换色）",
+      "category": "fx",
+      "design_ref": "V1",
+      "size": [
+        16,
+        16
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        8,
+        8
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.spells_fx",
+      "outline": "none (environment/decal)",
+      "frame_count": 18,
+      "animation_frame_count": 18,
+      "fps_recommended": 12.0,
+      "slots": [
+        "lumos_orb_01",
+        "lumos_trail_01",
+        "lumos_orb_02",
+        "lumos_trail_02",
+        "lumos_orb_03",
+        "lumos_trail_03",
+        "leviosa_orb_01",
+        "leviosa_trail_01",
+        "leviosa_orb_02",
+        "leviosa_trail_02",
+        "leviosa_orb_03",
+        "leviosa_trail_03",
+        "alohomora_orb_01",
+        "alohomora_trail_01",
+        "alohomora_orb_02",
+        "alohomora_trail_02",
+        "alohomora_orb_03",
+        "alohomora_trail_03"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_spell_orb_gold_01_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "lumos_orb_01"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_gold_01_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "lumos_trail_01"
+        },
+        {
+          "file": "fx/fx_spell_orb_gold_02_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "lumos_orb_02"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_gold_02_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "lumos_trail_02"
+        },
+        {
+          "file": "fx/fx_spell_orb_gold_03_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "lumos_orb_03"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_gold_03_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "lumos_trail_03"
+        },
+        {
+          "file": "fx/fx_spell_orb_cyan_01_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "leviosa_orb_01"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_cyan_01_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "leviosa_trail_01"
+        },
+        {
+          "file": "fx/fx_spell_orb_cyan_02_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "leviosa_orb_02"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_cyan_02_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "leviosa_trail_02"
+        },
+        {
+          "file": "fx/fx_spell_orb_cyan_03_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "leviosa_orb_03"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_cyan_03_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "leviosa_trail_03"
+        },
+        {
+          "file": "fx/fx_spell_orb_magenta_01_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "alohomora_orb_01"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_magenta_01_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "alohomora_trail_01"
+        },
+        {
+          "file": "fx/fx_spell_orb_magenta_02_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "alohomora_orb_02"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_magenta_02_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "alohomora_trail_02"
+        },
+        {
+          "file": "fx/fx_spell_orb_magenta_03_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "alohomora_orb_03"
+        },
+        {
+          "file": "fx/fx_spell_orb_trail_magenta_03_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "alohomora_trail_03"
+        }
+      ],
+      "priority": "P0",
+      "notes": "光球 16×16 3 帧；拖尾 8×8 3 帧（3 点递减）；gold→照明 lumos，cyan→悬浮 leviosa，magenta→开锁 alohomora；拖尾锚点 center [4,4]。",
+      "color_map": {
+        "gold": "lumos/照明",
+        "cyan": "leviosa/悬浮",
+        "magenta": "alohomora/开锁"
+      },
+      "sub_sizes": {
+        "orb": [
+          16,
+          16
+        ],
+        "trail": [
+          8,
+          8
+        ]
+      },
+      "sub_anchors_px": {
+        "orb": [
+          8,
+          8
+        ],
+        "trail": [
+          4,
+          4
+        ]
+      }
+    },
+    {
+      "id": "V2",
+      "name": "fx_lumos_burst",
+      "name_zh": "照明命中绽放（暖金硬边 3 档色带，4 帧）",
+      "category": "fx",
+      "design_ref": "V2",
+      "size": [
+        64,
+        64
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        32,
+        32
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.spells_fx",
+      "outline": "none (environment/decal)",
+      "frame_count": 4,
+      "animation_frame_count": 4,
+      "fps_recommended": 12.0,
+      "slots": [
+        "burst_01",
+        "burst_02",
+        "burst_03",
+        "burst_04"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_lumos_burst_01_64x64.png",
+          "size": [
+            64,
+            64
+          ],
+          "slot": "burst_01"
+        },
+        {
+          "file": "fx/fx_lumos_burst_02_64x64.png",
+          "size": [
+            64,
+            64
+          ],
+          "slot": "burst_02"
+        },
+        {
+          "file": "fx/fx_lumos_burst_03_64x64.png",
+          "size": [
+            64,
+            64
+          ],
+          "slot": "burst_03"
+        },
+        {
+          "file": "fx/fx_lumos_burst_04_64x64.png",
+          "size": [
+            64,
+            64
+          ],
+          "slot": "burst_04"
+        }
+      ],
+      "priority": "P0",
+      "notes": "64×64，4 帧；硬边 3 档暖金向外撑开，第 4 帧破碎散开。"
+    },
+    {
+      "id": "V3",
+      "name": "fx_leviosa_field",
+      "name_zh": "悬浮光场（青蓝三档硬边光带包裹吊灯，4 帧）",
+      "category": "fx",
+      "design_ref": "V3",
+      "size": [
+        96,
+        112
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        48,
+        56
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.spells_fx",
+      "outline": "none (environment/decal)",
+      "frame_count": 4,
+      "animation_frame_count": 4,
+      "fps_recommended": 8.0,
+      "slots": [
+        "field_01",
+        "field_02",
+        "field_03",
+        "field_04"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_leviosa_field_01_96x112.png",
+          "size": [
+            96,
+            112
+          ],
+          "slot": "field_01"
+        },
+        {
+          "file": "fx/fx_leviosa_field_02_96x112.png",
+          "size": [
+            96,
+            112
+          ],
+          "slot": "field_02"
+        },
+        {
+          "file": "fx/fx_leviosa_field_03_96x112.png",
+          "size": [
+            96,
+            112
+          ],
+          "slot": "field_03"
+        },
+        {
+          "file": "fx/fx_leviosa_field_04_96x112.png",
+          "size": [
+            96,
+            112
+          ],
+          "slot": "field_04"
+        }
+      ],
+      "priority": "P0",
+      "notes": "96×112，4 帧向上流动；中心留空以便吊灯透出；锚点 center [48,56]。"
+    },
+    {
+      "id": "V4",
+      "name": "fx_alohomora_rings",
+      "name_zh": "开锁三环（锁牌加速对齐 6 帧 + 爆闪 3 帧）",
+      "category": "fx",
+      "design_ref": "V4",
+      "size": [
+        40,
+        40
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        20,
+        20
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.spells_fx",
+      "outline": "none (environment/decal)",
+      "frame_count": 9,
+      "animation_frame_count": 9,
+      "fps_recommended": 6.0,
+      "slots": [
+        "rings_01",
+        "rings_02",
+        "rings_03",
+        "rings_04",
+        "rings_05",
+        "rings_06",
+        "burst_01",
+        "burst_02",
+        "burst_03"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_alohomora_rings_01_40x40.png",
+          "size": [
+            40,
+            40
+          ],
+          "slot": "rings_01"
+        },
+        {
+          "file": "fx/fx_alohomora_rings_02_40x40.png",
+          "size": [
+            40,
+            40
+          ],
+          "slot": "rings_02"
+        },
+        {
+          "file": "fx/fx_alohomora_rings_03_40x40.png",
+          "size": [
+            40,
+            40
+          ],
+          "slot": "rings_03"
+        },
+        {
+          "file": "fx/fx_alohomora_rings_04_40x40.png",
+          "size": [
+            40,
+            40
+          ],
+          "slot": "rings_04"
+        },
+        {
+          "file": "fx/fx_alohomora_rings_05_40x40.png",
+          "size": [
+            40,
+            40
+          ],
+          "slot": "rings_05"
+        },
+        {
+          "file": "fx/fx_alohomora_rings_06_40x40.png",
+          "size": [
+            40,
+            40
+          ],
+          "slot": "rings_06"
+        },
+        {
+          "file": "fx/fx_alohomora_burst_01_48x48.png",
+          "size": [
+            48,
+            48
+          ],
+          "slot": "burst_01"
+        },
+        {
+          "file": "fx/fx_alohomora_burst_02_48x48.png",
+          "size": [
+            48,
+            48
+          ],
+          "slot": "burst_02"
+        },
+        {
+          "file": "fx/fx_alohomora_burst_03_48x48.png",
+          "size": [
+            48,
+            48
+          ],
+          "slot": "burst_03"
+        }
+      ],
+      "priority": "P0",
+      "notes": "三环 40×40 6 帧，锚点 center [20,20]（可对齐 28×36 锁牌中心）；爆闪 48×48 3 帧，锚点 center [24,24]；紫红硬边色带。",
+      "sub_sizes": {
+        "rings": [
+          40,
+          40
+        ],
+        "burst": [
+          48,
+          48
+        ]
+      },
+      "sub_anchors_px": {
+        "rings": [
+          20,
+          20
+        ],
+        "burst": [
+          24,
+          24
+        ]
+      }
+    },
+    {
+      "id": "V5",
+      "name": "fx_fizzle",
+      "name_zh": "错误/打空散开（三色换色，3 帧）",
+      "category": "fx",
+      "design_ref": "V5",
+      "size": [
+        24,
+        24
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        12,
+        12
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.spells_fx",
+      "outline": "none (environment/decal)",
+      "frame_count": 9,
+      "animation_frame_count": 9,
+      "fps_recommended": 12.0,
+      "slots": [
+        "lumos_fizzle_01",
+        "lumos_fizzle_02",
+        "lumos_fizzle_03",
+        "leviosa_fizzle_01",
+        "leviosa_fizzle_02",
+        "leviosa_fizzle_03",
+        "alohomora_fizzle_01",
+        "alohomora_fizzle_02",
+        "alohomora_fizzle_03"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_fizzle_gold_01_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "lumos_fizzle_01"
+        },
+        {
+          "file": "fx/fx_fizzle_gold_02_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "lumos_fizzle_02"
+        },
+        {
+          "file": "fx/fx_fizzle_gold_03_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "lumos_fizzle_03"
+        },
+        {
+          "file": "fx/fx_fizzle_cyan_01_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "leviosa_fizzle_01"
+        },
+        {
+          "file": "fx/fx_fizzle_cyan_02_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "leviosa_fizzle_02"
+        },
+        {
+          "file": "fx/fx_fizzle_cyan_03_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "leviosa_fizzle_03"
+        },
+        {
+          "file": "fx/fx_fizzle_magenta_01_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "alohomora_fizzle_01"
+        },
+        {
+          "file": "fx/fx_fizzle_magenta_02_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "alohomora_fizzle_02"
+        },
+        {
+          "file": "fx/fx_fizzle_magenta_03_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "alohomora_fizzle_03"
+        }
+      ],
+      "priority": "P0",
+      "notes": "24×24，3 帧；2×2 硬块散开，无 1px 噪点；三色分别用于照明/悬浮/开锁的失败反馈。"
+    },
+    {
+      "id": "V6",
+      "name": "fx_candle_flame",
+      "name_zh": "烛焰（吊灯/壁灯/长明灯共用，3 帧）",
+      "category": "fx",
+      "design_ref": "V6",
+      "size": [
+        8,
+        10
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        4,
+        9
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.fx_front",
+      "outline": "none (environment/decal)",
+      "frame_count": 3,
+      "animation_frame_count": 3,
+      "fps_recommended": 9.0,
+      "slots": [
+        "flame_01",
+        "flame_02",
+        "flame_03"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_candle_flame_01_8x10.png",
+          "size": [
+            8,
+            10
+          ],
+          "slot": "flame_01"
+        },
+        {
+          "file": "fx/fx_candle_flame_02_8x10.png",
+          "size": [
+            8,
+            10
+          ],
+          "slot": "flame_02"
+        },
+        {
+          "file": "fx/fx_candle_flame_03_8x10.png",
+          "size": [
+            8,
+            10
+          ],
+          "slot": "flame_03"
+        }
+      ],
+      "priority": "P0",
+      "notes": "8×10，3 帧（建议 8–10fps 循环）；底部中心锚点 [4,9]。"
+    },
+    {
+      "id": "V7",
+      "name": "fx_night_veil",
+      "name_zh": "夜纱（完整 / 退散中 / 残雾，3 帧）",
+      "category": "fx",
+      "design_ref": "V7",
+      "size": [
+        96,
+        180
+      ],
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        48,
+        179
+      ],
+      "foot_baseline_y_scene": 294,
+      "suggested_layer": "world.fx_back",
+      "outline": "none (environment/decal)",
+      "frame_count": 3,
+      "animation_frame_count": 3,
+      "fps_recommended": 3.75,
+      "slots": [
+        "veil_01_intact",
+        "veil_02_dissolving",
+        "veil_03_gone_wisps"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_night_veil_01_96x180.png",
+          "size": [
+            96,
+            180
+          ],
+          "slot": "veil_01_intact"
+        },
+        {
+          "file": "fx/fx_night_veil_02_96x180.png",
+          "size": [
+            96,
+            180
+          ],
+          "slot": "veil_02_dissolving"
+        },
+        {
+          "file": "fx/fx_night_veil_03_96x180.png",
+          "size": [
+            96,
+            180
+          ],
+          "slot": "veil_03_gone_wisps"
+        }
+      ],
+      "priority": "P0",
+      "notes": "96×180，3 帧（0.8s 退散 → 约 3.75fps）；深蓝硬边大形体 + 3 处暖金 1px 微光（场景相对位置 (24,66),(48,106),(72,76)）；场景位置 (448,114)。"
+    },
+    {
+      "id": "V8",
+      "name": "fx_light_bands",
+      "name_zh": "硬边光带套件（暖金 / 青蓝 / 紫红 × 96×96 / 128×64 / 640×360）",
+      "category": "fx",
+      "design_ref": "V8",
+      "size": [
+        96,
+        96
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        48,
+        48
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.light_bands",
+      "outline": "none (environment/decal)",
+      "frame_count": 9,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "warm_halo_96",
+        "warm_pool_128x64",
+        "warm_room_640x360",
+        "cool_halo_96",
+        "cool_pool_128x64",
+        "cool_room_640x360",
+        "arcane_halo_96",
+        "arcane_pool_128x64",
+        "arcane_room_640x360"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_light_bands_gold_96x96.png",
+          "size": [
+            96,
+            96
+          ],
+          "slot": "warm_halo_96"
+        },
+        {
+          "file": "fx/fx_light_bands_gold_128x64.png",
+          "size": [
+            128,
+            64
+          ],
+          "slot": "warm_pool_128x64"
+        },
+        {
+          "file": "fx/fx_light_bands_gold_640x360.png",
+          "size": [
+            640,
+            360
+          ],
+          "slot": "warm_room_640x360"
+        },
+        {
+          "file": "fx/fx_light_bands_cyan_96x96.png",
+          "size": [
+            96,
+            96
+          ],
+          "slot": "cool_halo_96"
+        },
+        {
+          "file": "fx/fx_light_bands_cyan_128x64.png",
+          "size": [
+            128,
+            64
+          ],
+          "slot": "cool_pool_128x64"
+        },
+        {
+          "file": "fx/fx_light_bands_cyan_640x360.png",
+          "size": [
+            640,
+            360
+          ],
+          "slot": "cool_room_640x360"
+        },
+        {
+          "file": "fx/fx_light_bands_magenta_96x96.png",
+          "size": [
+            96,
+            96
+          ],
+          "slot": "arcane_halo_96"
+        },
+        {
+          "file": "fx/fx_light_bands_magenta_128x64.png",
+          "size": [
+            128,
+            64
+          ],
+          "slot": "arcane_pool_128x64"
+        },
+        {
+          "file": "fx/fx_light_bands_magenta_640x360.png",
+          "size": [
+            640,
+            360
+          ],
+          "slot": "arcane_room_640x360"
+        }
+      ],
+      "priority": "P0",
+      "notes": "每色 3 档硬边预混合光带：96×96 光晕（锚点 center）、128×64 地面光池（锚点 center）、640×360 光束+地面光池整幅（锚点 top-left [0,0]）；与 FX-01/02 同语法，普通 Alpha 叠放。",
+      "sub_sizes": {
+        "halo_96": [
+          96,
+          96
+        ],
+        "pool_128x64": [
+          128,
+          64
+        ],
+        "room_640x360": [
+          640,
+          360
+        ]
+      },
+      "sub_anchors_px": {
+        "halo_96": [
+          48,
+          48
+        ],
+        "pool_128x64": [
+          64,
+          32
+        ],
+        "room_640x360_top_left": [
+          0,
+          0
+        ]
+      },
+      "color_map": {
+        "gold": "照明/暖金",
+        "cyan": "悬浮·月光/青蓝",
+        "magenta": "开锁/紫红"
+      }
+    },
+    {
+      "id": "V9",
+      "name": "fx_dust_motes",
+      "name_zh": "浮尘（暖金 / 青蓝 × 2 帧，少量 1px 点）",
+      "category": "fx",
+      "design_ref": "bonus (浮尘)",
+      "size": [
+        64,
+        24
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "world.light_fx_top",
+      "outline": "none (environment/decal)",
+      "frame_count": 4,
+      "animation_frame_count": 4,
+      "fps_recommended": 4.0,
+      "slots": [
+        "warm_dust_01",
+        "warm_dust_02",
+        "cool_dust_01",
+        "cool_dust_02"
+      ],
+      "files": [
+        {
+          "file": "fx/fx_dust_motes_gold_01_64x24.png",
+          "size": [
+            64,
+            24
+          ],
+          "slot": "warm_dust_01"
+        },
+        {
+          "file": "fx/fx_dust_motes_gold_02_64x24.png",
+          "size": [
+            64,
+            24
+          ],
+          "slot": "warm_dust_02"
+        },
+        {
+          "file": "fx/fx_dust_motes_cool_01_64x24.png",
+          "size": [
+            64,
+            24
+          ],
+          "slot": "cool_dust_01"
+        },
+        {
+          "file": "fx/fx_dust_motes_cool_02_64x24.png",
+          "size": [
+            64,
+            24
+          ],
+          "slot": "cool_dust_02"
+        }
+      ],
+      "priority": "P0",
+      "notes": "64×24，2 帧漂移；每帧仅 8 颗 1px 浮尘，无噪点；暖金用于炉火/吊灯/长明灯，青蓝用于月光柱/暗道。"
+    },
+    {
+      "id": "U1",
+      "name": "ui_crosshair",
+      "name_zh": "像素准星（普通 / 射程内目标 / 超距变暗 3 态）",
+      "category": "ui",
+      "design_ref": "U1",
+      "size": [
+        13,
+        13
+      ],
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        6,
+        6
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.cursor",
+      "outline": "none (environment/decal)",
+      "frame_count": 3,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "normal",
+        "target",
+        "far"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_crosshair_normal_13x13.png",
+          "size": [
+            13,
+            13
+          ],
+          "slot": "normal"
+        },
+        {
+          "file": "ui/ui_crosshair_target_13x13.png",
+          "size": [
+            13,
+            13
+          ],
+          "slot": "target"
+        },
+        {
+          "file": "ui/ui_crosshair_far_13x13.png",
+          "size": [
+            13,
+            13
+          ],
+          "slot": "far"
+        }
+      ],
+      "priority": "P0",
+      "notes": "13×13；中心 1px 暖白 + 四向 2px 短线 + 1px 深蓝外描边；target 为四角 2px 角括号；far 为冷灰变暗。"
+    },
+    {
+      "id": "U2",
+      "name": "ui_prompt",
+      "name_zh": "对象旁 [E] 提示条 + 键帽 + 四角角标",
+      "category": "ui",
+      "design_ref": "U2",
+      "size": [
+        48,
+        16
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.prompt",
+      "outline": "none (environment/decal)",
+      "frame_count": 5,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "bar_48_read_letter",
+        "bar_64_pick_wand",
+        "bar_frame_9slice",
+        "keycap_e",
+        "corner_tl"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_prompt_bar_48x16.png",
+          "size": [
+            48,
+            16
+          ],
+          "slot": "bar_48_read_letter"
+        },
+        {
+          "file": "ui/ui_prompt_bar_64x16.png",
+          "size": [
+            64,
+            16
+          ],
+          "slot": "bar_64_pick_wand"
+        },
+        {
+          "file": "ui/ui_prompt_bar_frame_48x16.png",
+          "size": [
+            48,
+            16
+          ],
+          "slot": "bar_frame_9slice"
+        },
+        {
+          "file": "ui/ui_prompt_keycap_e_12x12.png",
+          "size": [
+            12,
+            12
+          ],
+          "slot": "keycap_e"
+        },
+        {
+          "file": "ui/ui_prompt_corner_8x8.png",
+          "size": [
+            8,
+            8
+          ],
+          "slot": "corner_tl"
+        }
+      ],
+      "priority": "P0",
+      "notes": "提示条 48×16（样字：[E] 读信）/ 64×16（样字：[E] 拿起魔杖）/ 空框 48×16（9-slice 边距 8）；键帽 12×12；角标 8×8（左上，其余三角镜像/翻转）；深蓝底 #172038 + 暖白字。",
+      "nine_slice_margin_px": 8
+    },
+    {
+      "id": "U3",
+      "name": "ui_spell_ring",
+      "name_zh": "环形咒语页组件 + 三咒语图标（12×12）",
+      "category": "ui",
+      "design_ref": "U3",
+      "size": [
+        160,
+        128
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.spell_ring",
+      "outline": "none (environment/decal)",
+      "frame_count": 6,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "ring_page_mock",
+        "slot_normal",
+        "slot_selected",
+        "icon_lumos",
+        "icon_leviosa",
+        "icon_alohomora"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_spell_ring_page_160x128.png",
+          "size": [
+            160,
+            128
+          ],
+          "slot": "ring_page_mock"
+        },
+        {
+          "file": "ui/ui_spell_slot_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "slot_normal"
+        },
+        {
+          "file": "ui/ui_spell_slot_selected_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "slot_selected"
+        },
+        {
+          "file": "ui/ui_spell_icon_lumos_12x12.png",
+          "size": [
+            12,
+            12
+          ],
+          "slot": "icon_lumos"
+        },
+        {
+          "file": "ui/ui_spell_icon_leviosa_12x12.png",
+          "size": [
+            12,
+            12
+          ],
+          "slot": "icon_leviosa"
+        },
+        {
+          "file": "ui/ui_spell_icon_alohomora_12x12.png",
+          "size": [
+            12,
+            12
+          ],
+          "slot": "icon_alohomora"
+        }
+      ],
+      "priority": "P0",
+      "notes": "槽位 24×24（图标 12×12 居中于 (6,6)）；ring_page_mock 160×128 为完整排布示意；三槽位名见 slots_layout。",
+      "slots_layout": [
+        {
+          "slot": "top",
+          "spell": "lumos",
+          "label": "照明",
+          "center_px": [
+            80,
+            28
+          ],
+          "slot_topleft_px": [
+            68,
+            16
+          ]
+        },
+        {
+          "slot": "bottom_left",
+          "spell": "leviosa",
+          "label": "悬浮",
+          "center_px": [
+            48,
+            80
+          ],
+          "slot_topleft_px": [
+            36,
+            68
+          ]
+        },
+        {
+          "slot": "bottom_right",
+          "spell": "alohomora",
+          "label": "开锁",
+          "center_px": [
+            112,
+            80
+          ],
+          "slot_topleft_px": [
+            100,
+            68
+          ]
+        }
+      ],
+      "ring_radius_px": 36,
+      "ring_center_px": [
+        80,
+        64
+      ]
+    },
+    {
+      "id": "U4",
+      "name": "ui_letter_overlay",
+      "name_zh": "诺拉的信浮层（320×160 羊皮纸 + 火漆印）",
+      "category": "ui",
+      "design_ref": "U4",
+      "size": [
+        320,
+        160
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.overlay",
+      "outline": "none (environment/decal)",
+      "frame_count": 2,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "letter_overlay",
+        "wax_seal"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_letter_overlay_320x160.png",
+          "size": [
+            320,
+            160
+          ],
+          "slot": "letter_overlay"
+        },
+        {
+          "file": "ui/ui_wax_seal_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "wax_seal"
+        }
+      ],
+      "priority": "P0",
+      "notes": "320×160 不透明羊皮纸面板（暖白底 #e7d5b3 + 酒红火漆 + 深蓝 12px 字）；wax_seal 16×16 可单独复用。"
+    },
+    {
+      "id": "U5",
+      "name": "ui_dialogue",
+      "name_zh": "对话条 360×64 + 名牌 48×14",
+      "category": "ui",
+      "design_ref": "U5",
+      "size": [
+        360,
+        64
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.overlay",
+      "outline": "none (environment/decal)",
+      "frame_count": 3,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "dialogue_sample",
+        "dialogue_empty_frame",
+        "nameplate_nora"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_dialogue_bar_360x64.png",
+          "size": [
+            360,
+            64
+          ],
+          "slot": "dialogue_sample"
+        },
+        {
+          "file": "ui/ui_dialogue_bar_empty_360x64.png",
+          "size": [
+            360,
+            64
+          ],
+          "slot": "dialogue_empty_frame"
+        },
+        {
+          "file": "ui/ui_nameplate_nora_48x14.png",
+          "size": [
+            48,
+            14
+          ],
+          "slot": "nameplate_nora"
+        }
+      ],
+      "priority": "P0",
+      "notes": "360×64 深蓝底 + 暖白边；空框可叠字；名牌 48×14 位于条内 (12,5)；12px 正文。"
+    },
+    {
+      "id": "U6",
+      "name": "ui_pause",
+      "name_zh": "暂停页（320×200）",
+      "category": "ui",
+      "design_ref": "U6",
+      "size": [
+        320,
+        200
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.overlay",
+      "outline": "none (environment/decal)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "pause_overlay"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_pause_overlay_320x200.png",
+          "size": [
+            320,
+            200
+          ],
+          "slot": "pause_overlay"
+        }
+      ],
+      "priority": "P0",
+      "notes": "320×200 不透明面板：当前目标、已获线索 2/2、操作表、三咒语表、[继续] [重新开始]；8px 网格。"
+    },
+    {
+      "id": "U7",
+      "name": "ui_result",
+      "name_zh": "结算卡（320×180）",
+      "category": "ui",
+      "design_ref": "U7",
+      "size": [
+        320,
+        180
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.overlay",
+      "outline": "none (environment/decal)",
+      "frame_count": 1,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "result_card"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_result_card_320x180.png",
+          "size": [
+            320,
+            180
+          ],
+          "slot": "result_card"
+        }
+      ],
+      "priority": "P0",
+      "notes": "320×180 面板：标题「烛影石堡 · 第一夜」、副标题、三咒语图标+作用、统计行、[再走一次] [退出]。"
+    },
+    {
+      "id": "U8",
+      "name": "ui_feedback_markers",
+      "name_zh": "浮字条 + 目标/线索标记",
+      "category": "ui",
+      "design_ref": "U8",
+      "size": [
+        160,
+        32
+      ],
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "foot_baseline_y_scene": null,
+      "suggested_layer": "ui.floating_text",
+      "outline": "none (environment/decal)",
+      "frame_count": 4,
+      "animation_frame_count": 0,
+      "fps_recommended": null,
+      "slots": [
+        "text_bar_sample",
+        "text_bar_empty",
+        "target_marker",
+        "clue_marker"
+      ],
+      "files": [
+        {
+          "file": "ui/ui_text_bar_160x32.png",
+          "size": [
+            160,
+            32
+          ],
+          "slot": "text_bar_sample"
+        },
+        {
+          "file": "ui/ui_text_bar_empty_160x32.png",
+          "size": [
+            160,
+            32
+          ],
+          "slot": "text_bar_empty"
+        },
+        {
+          "file": "ui/ui_target_marker_24x24.png",
+          "size": [
+            24,
+            24
+          ],
+          "slot": "target_marker"
+        },
+        {
+          "file": "ui/ui_clue_marker_16x16.png",
+          "size": [
+            16,
+            16
+          ],
+          "slot": "clue_marker"
+        }
+      ],
+      "priority": "P0",
+      "notes": "浮字条 160×32（9-slice 边距 8，可拉至 96/128）；target_marker 24×24 四角暖白角括号；clue_marker 16×16 便签+紫红三环印。",
+      "nine_slice_margin_px": 8,
+      "sub_anchors_note": "text_bar & target/clue markers use top_left anchor; nine-slice margin 8 for text bar"
+    }
+  ],
+  "files": [
+    {
+      "file": "fx/fx_alohomora_burst_01_48x48.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_burst_02_48x48.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_burst_03_48x48.png",
+      "size": [
+        48,
+        48
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_rings_01_40x40.png",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_rings_02_40x40.png",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_rings_03_40x40.png",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_rings_04_40x40.png",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_rings_05_40x40.png",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "fx/fx_alohomora_rings_06_40x40.png",
+      "size": [
+        40,
+        40
+      ]
+    },
+    {
+      "file": "fx/fx_candle_flame_01_8x10.png",
+      "size": [
+        8,
+        10
+      ]
+    },
+    {
+      "file": "fx/fx_candle_flame_02_8x10.png",
+      "size": [
+        8,
+        10
+      ]
+    },
+    {
+      "file": "fx/fx_candle_flame_03_8x10.png",
+      "size": [
+        8,
+        10
+      ]
+    },
+    {
+      "file": "fx/fx_dust_motes_cool_01_64x24.png",
+      "size": [
+        64,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_dust_motes_cool_02_64x24.png",
+      "size": [
+        64,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_dust_motes_gold_01_64x24.png",
+      "size": [
+        64,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_dust_motes_gold_02_64x24.png",
+      "size": [
+        64,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_cyan_01_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_cyan_02_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_cyan_03_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_gold_01_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_gold_02_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_gold_03_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_magenta_01_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_magenta_02_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_fizzle_magenta_03_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "fx/fx_leviosa_field_01_96x112.png",
+      "size": [
+        96,
+        112
+      ]
+    },
+    {
+      "file": "fx/fx_leviosa_field_02_96x112.png",
+      "size": [
+        96,
+        112
+      ]
+    },
+    {
+      "file": "fx/fx_leviosa_field_03_96x112.png",
+      "size": [
+        96,
+        112
+      ]
+    },
+    {
+      "file": "fx/fx_leviosa_field_04_96x112.png",
+      "size": [
+        96,
+        112
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_cyan_128x64.png",
+      "size": [
+        128,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_cyan_640x360.png",
+      "size": [
+        640,
+        360
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_cyan_96x96.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_gold_128x64.png",
+      "size": [
+        128,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_gold_640x360.png",
+      "size": [
+        640,
+        360
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_gold_96x96.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_magenta_128x64.png",
+      "size": [
+        128,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_magenta_640x360.png",
+      "size": [
+        640,
+        360
+      ]
+    },
+    {
+      "file": "fx/fx_light_bands_magenta_96x96.png",
+      "size": [
+        96,
+        96
+      ]
+    },
+    {
+      "file": "fx/fx_lumos_burst_01_64x64.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_lumos_burst_02_64x64.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_lumos_burst_03_64x64.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_lumos_burst_04_64x64.png",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "fx/fx_night_veil_01_96x180.png",
+      "size": [
+        96,
+        180
+      ]
+    },
+    {
+      "file": "fx/fx_night_veil_02_96x180.png",
+      "size": [
+        96,
+        180
+      ]
+    },
+    {
+      "file": "fx/fx_night_veil_03_96x180.png",
+      "size": [
+        96,
+        180
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_cyan_01_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_cyan_02_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_cyan_03_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_gold_01_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_gold_02_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_gold_03_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_magenta_01_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_magenta_02_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_magenta_03_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_cyan_01_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_cyan_02_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_cyan_03_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_gold_01_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_gold_02_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_gold_03_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_magenta_01_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_magenta_02_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "fx/fx_spell_orb_trail_magenta_03_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "ui/ui_clue_marker_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "ui/ui_crosshair_far_13x13.png",
+      "size": [
+        13,
+        13
+      ]
+    },
+    {
+      "file": "ui/ui_crosshair_normal_13x13.png",
+      "size": [
+        13,
+        13
+      ]
+    },
+    {
+      "file": "ui/ui_crosshair_target_13x13.png",
+      "size": [
+        13,
+        13
+      ]
+    },
+    {
+      "file": "ui/ui_dialogue_bar_360x64.png",
+      "size": [
+        360,
+        64
+      ]
+    },
+    {
+      "file": "ui/ui_dialogue_bar_empty_360x64.png",
+      "size": [
+        360,
+        64
+      ]
+    },
+    {
+      "file": "ui/ui_letter_overlay_320x160.png",
+      "size": [
+        320,
+        160
+      ]
+    },
+    {
+      "file": "ui/ui_nameplate_nora_48x14.png",
+      "size": [
+        48,
+        14
+      ]
+    },
+    {
+      "file": "ui/ui_pause_overlay_320x200.png",
+      "size": [
+        320,
+        200
+      ]
+    },
+    {
+      "file": "ui/ui_prompt_bar_48x16.png",
+      "size": [
+        48,
+        16
+      ]
+    },
+    {
+      "file": "ui/ui_prompt_bar_64x16.png",
+      "size": [
+        64,
+        16
+      ]
+    },
+    {
+      "file": "ui/ui_prompt_bar_frame_48x16.png",
+      "size": [
+        48,
+        16
+      ]
+    },
+    {
+      "file": "ui/ui_prompt_corner_8x8.png",
+      "size": [
+        8,
+        8
+      ]
+    },
+    {
+      "file": "ui/ui_prompt_keycap_e_12x12.png",
+      "size": [
+        12,
+        12
+      ]
+    },
+    {
+      "file": "ui/ui_result_card_320x180.png",
+      "size": [
+        320,
+        180
+      ]
+    },
+    {
+      "file": "ui/ui_spell_icon_alohomora_12x12.png",
+      "size": [
+        12,
+        12
+      ]
+    },
+    {
+      "file": "ui/ui_spell_icon_leviosa_12x12.png",
+      "size": [
+        12,
+        12
+      ]
+    },
+    {
+      "file": "ui/ui_spell_icon_lumos_12x12.png",
+      "size": [
+        12,
+        12
+      ]
+    },
+    {
+      "file": "ui/ui_spell_ring_page_160x128.png",
+      "size": [
+        160,
+        128
+      ]
+    },
+    {
+      "file": "ui/ui_spell_slot_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "ui/ui_spell_slot_selected_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "ui/ui_target_marker_24x24.png",
+      "size": [
+        24,
+        24
+      ]
+    },
+    {
+      "file": "ui/ui_text_bar_160x32.png",
+      "size": [
+        160,
+        32
+      ]
+    },
+    {
+      "file": "ui/ui_text_bar_empty_160x32.png",
+      "size": [
+        160,
+        32
+      ]
+    },
+    {
+      "file": "ui/ui_wax_seal_16x16.png",
+      "size": [
+        16,
+        16
+      ]
+    },
+    {
+      "file": "props/decal_carving_48x16.png",
+      "size": [
+        48,
+        16
+      ]
+    },
+    {
+      "file": "props/decal_chalk_clue_faint_160x56.png",
+      "size": [
+        160,
+        56
+      ]
+    },
+    {
+      "file": "props/decal_chalk_clue_revealed_160x56.png",
+      "size": [
+        160,
+        56
+      ]
+    },
+    {
+      "file": "props/prop_arch_hidden_56x132.png",
+      "size": [
+        56,
+        132
+      ]
+    },
+    {
+      "file": "props/prop_ceiling_hook_20x24.png",
+      "size": [
+        20,
+        24
+      ]
+    },
+    {
+      "file": "props/prop_ceiling_hook_glow_20x24.png",
+      "size": [
+        20,
+        24
+      ]
+    },
+    {
+      "file": "props/prop_chandelier_fallen_84x110.png",
+      "size": [
+        84,
+        110
+      ]
+    },
+    {
+      "file": "props/prop_chandelier_hung_64x112.png",
+      "size": [
+        64,
+        112
+      ]
+    },
+    {
+      "file": "props/prop_door_oak_56x112.png",
+      "size": [
+        56,
+        112
+      ]
+    },
+    {
+      "file": "props/prop_door_oak_open_56x112.png",
+      "size": [
+        56,
+        112
+      ]
+    },
+    {
+      "file": "props/prop_glove_12x10.png",
+      "size": [
+        12,
+        10
+      ]
+    },
+    {
+      "file": "props/prop_lamp_rack_32x56.png",
+      "size": [
+        32,
+        56
+      ]
+    },
+    {
+      "file": "props/prop_lamp_shelf_64x140.png",
+      "size": [
+        64,
+        140
+      ]
+    },
+    {
+      "file": "props/prop_lamp_shelf_lit_64x140.png",
+      "size": [
+        64,
+        140
+      ]
+    },
+    {
+      "file": "props/prop_lamp_small_lit_10x12.png",
+      "size": [
+        10,
+        12
+      ]
+    },
+    {
+      "file": "props/prop_long_lamp_lit_36x112.png",
+      "size": [
+        36,
+        112
+      ]
+    },
+    {
+      "file": "props/prop_long_lamp_unlit_36x112.png",
+      "size": [
+        36,
+        112
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_closed_64x162.png",
+      "size": [
+        64,
+        162
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_lockplate_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_open_64x162.png",
+      "size": [
+        64,
+        162
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_rings_01_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_rings_02_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_rings_03_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_rings_04_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_rings_05_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_old_gate_rings_06_28x36.png",
+      "size": [
+        28,
+        36
+      ]
+    },
+    {
+      "file": "props/prop_sconce_empty_24x44.png",
+      "size": [
+        24,
+        44
+      ]
+    },
+    {
+      "file": "props/prop_sconce_lit_24x44.png",
+      "size": [
+        24,
+        44
+      ]
+    },
+    {
+      "file": "props/prop_tapestry_old_sway_01_64x208.png",
+      "size": [
+        64,
+        208
+      ]
+    },
+    {
+      "file": "props/prop_tapestry_old_sway_02_64x208.png",
+      "size": [
+        64,
+        208
+      ]
+    },
+    {
+      "file": "characters/char_nora_idle_01_32x48.png",
+      "size": [
+        32,
+        48
+      ]
+    },
+    {
+      "file": "characters/char_nora_idle_02_32x48.png",
+      "size": [
+        32,
+        48
+      ]
+    },
+    {
+      "file": "characters/char_nora_idle_03_32x48.png",
+      "size": [
+        32,
+        48
+      ]
+    },
+    {
+      "file": "characters/char_nora_idle_04_32x48.png",
+      "size": [
+        32,
+        48
+      ]
+    },
+    {
+      "file": "characters/char_nora_talk_01_32x48.png",
+      "size": [
+        32,
+        48
+      ]
+    },
+    {
+      "file": "characters/char_nora_talk_02_32x48.png",
+      "size": [
+        32,
+        48
+      ]
+    }
+  ],
+  "validation": {
+    "png_files_total": 125,
+    "asset_png_files": 124,
+    "issues": []
+  }
+}
