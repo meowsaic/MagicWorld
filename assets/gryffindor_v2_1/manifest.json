@@ -1,0 +1,1369 @@
+{
+  "pack": "gryffindor_assets_v1",
+  "version": "2.1.0",
+  "scene": "gryffindor_common_room_night",
+  "description": "Gryffindor common room P0 environment asset pack (640x360 side-view, 25 P0 assets, 16x16 tileset, no characters/UI). v2.0 'Candleshade Keep / 烛影石堡' style pass + v2.1 structured material texture pass; geometry, names, anchors, layer mapping and delivery structure unchanged.",
+  "source_spec": "/workspace/gryffindor_common_room_asset_spec.md",
+  "source_builder": "build_gryffindor.py + build_p0_pack.py + style_candleshade.py + texture_pass.py + build_p0_pack_v3.py",
+  "baseline_backups": [
+    "tower_lounge_art/gryffindor_assets_v1_baseline/ (v1.0 pre-style-pass)",
+    "tower_lounge_art/gryffindor_assets_v1_v2_baseline/ (v2.0 style pass, before texture pass)"
+  ],
+  "style_direction": {
+    "name": "烛影石堡",
+    "name_en": "Candleshade Keep",
+    "pass_version": "v2.0 style pass + v2.1 material texture pass; all 25 P0 assets restyled in place, size/names/anchors/layer mapping/delivery structure unchanged",
+    "summary": "大形体、低饱和、光叙事：用大块面读剪影，焦点细节集中在壁炉/窗/桌面；冷暖双色叙事，冷灰蓝阴影、去环境描边；材质语法统一；魔法色仅用于暖金照明与青蓝悬浮光（开锁紫红预留）。v2.1 追加结构化材质颗粒（10–15% 覆盖）。",
+    "principles": {
+      "big_shapes": "建筑与家具先读剪影：ARC-01 石墙为 4 级冷/暖大块面；ARC-04 地板为长板大面；ARC-05 地毯为单大奖章 + 宽金边；书架/沙发/扶手椅保留清晰剪影，背景留白。",
+      "light_narrative": "主光=月光（冷青蓝硬边 3 级光柱 + 每束 4 颗 1px 浮尘）；暖光=壁炉（暖金炉火+石面暖区）。阴影统一冷灰蓝 #172038/#1e1d39/#253a5e/#394a50，无纯黑描边；禁止满屏抖动与随机像素噪点。",
+      "material_grammar": "石=冷灰蓝四阶（接缝/1px裂纹/2x1崩边/3-4px石斑）；木=低饱和深褐三阶（1px长木纹+稀疏节疤）；织物=低饱和酒红/莓红（2px 织纹）；金属=黄铜暖金与冷铁（仅稀疏1px高光）；环境=去描边，角色/可交互物 1px 深色轮廓（本纯环境包不含角色）。",
+      "motion": "规范预留：环境循环 3–4 帧（炉火 4 帧 8–10fps、烛焰 3 帧、黑猫 2 帧呼吸、光柱微闪）；角色 8–12fps 手绘感；前景拱门/帷幔作画框为 P1 预留（当前包以两侧石柱 ARC-01 + 前景盆栽 PLANT-01 作自然框景，保持 25 项 P0 结构不变）。",
+      "magic_colors": "照明暖金 #be772b/#de9e41/#e8c170；悬浮青蓝 #3c5e8b/#4f8fba/#73bed3/#a4dddb；开锁紫红 #7a367b/#a23e8c/#c65197（本 P0 资产未含开锁物，仅预留色位）。"
+    },
+    "outline_policy": "环境资产无深色轮廓线：剪影上的 #090a14/#10141f 描边已替换为相邻体块色或冷阴影色；窗铅条/铁艺保留结构线但改为深蓝灰；角色/可交互物另行使用 1px 深色轮廓。",
+    "material_ramps": {
+      "stone_cool": [
+        "#202e37",
+        "#394a50",
+        "#577277",
+        "#819796",
+        "#a8b5b2"
+      ],
+      "stone_warm_fire": [
+        "#341c27",
+        "#4d2b32",
+        "#7a4841",
+        "#c09473"
+      ],
+      "wood": [
+        "#341c27",
+        "#4d2b32",
+        "#7a4841",
+        "#ad7757",
+        "#c09473"
+      ],
+      "fabric_wine": [
+        "#341c27",
+        "#602c2c",
+        "#752438",
+        "#a53030"
+      ],
+      "metal_brass": [
+        "#be772b",
+        "#de9e41",
+        "#e8c170"
+      ],
+      "metal_iron": [
+        "#1e1d39",
+        "#202e37",
+        "#394a50",
+        "#577277"
+      ],
+      "plant": [
+        "#19332d",
+        "#25562e",
+        "#468232",
+        "#75a743",
+        "#a8ca58"
+      ],
+      "shadows_cold": [
+        "#172038",
+        "#1e1d39",
+        "#202e37",
+        "#253a5e"
+      ]
+    },
+    "reserved_magic_colors": [
+      "#7a367b",
+      "#a23e8c",
+      "#c65197"
+    ],
+    "forbidden": [
+      "pure black #000000 / #090a14",
+      "desert/sand dominant palette",
+      "full-screen dithering",
+      "random per-pixel noise",
+      "Bayer dithering",
+      "semi-transparent alpha"
+    ]
+  },
+  "texture_pass": {
+    "name": "材质纹理 pass (structured material grain)",
+    "version": "v2.1.0",
+    "scope": "墙面 ARC-01(石墙/天花板/木梁/石柱)、木面 ARC-03/ARC-04/FUR-02/FUR-04/FUR-05/FUR-13、织物 ARC-05/FUR-07/FUR-10/PROP-01~03、金属高光（金饰/铜边）；不改结构、尺寸、命名、锚点与分层。",
+    "patterns": {
+      "stone": "1px 大块石接缝（28px 错缝粗石）+ 1px 裂纹（5–10px 折线，含短分支）+ 2×1 崩边（浅/深缺口）+ 3–4px 石斑（4×1/3×1/2×2 浅/深平涂），保持 4 级明度带",
+      "wood": "1px 长木纹（6–20px 水平/竖向顺纹）+ 少量 2×2 节疤；地板接缝沿用冷蓝灰 1px",
+      "fabric": "2px 织纹：2×1 水平错位短针脚（每 3 行一组、隔行错 3px），仅落在酒红/金绒布面像素",
+      "metal": "仅稀疏 1px 高光：金饰/铜边上缘与内部极稀疏点状提亮（be772b→de9e41→e8c170→e7d5b3）",
+      "ceiling_beam": "天花板：粗石板接缝 + 3–4px 冷石斑；木梁：1px 长木纹 + 3 处 2×2 节疤",
+      "piers": "石柱：3 道哥特竖向凹槽（断续 1px）+ 水平石缝 + 2×1 崩边 + 3–4px 冷石斑"
+    },
+    "coverage_rule": "纹理覆盖 = 被纹理 pass 改变的像素 / 对应材质表面像素（floor total 含基底冷缝行）；主光滑面目标 10–15%，金属保持稀疏不按此比例",
+    "coverage": {
+      "ARC-01.wall": 0.1095,
+      "ARC-01.ceiling": 0.1124,
+      "ARC-01.beam": 0.1031,
+      "ARC-01.piers": 0.1009,
+      "ARC-03.wood": 0.1269,
+      "ARC-04.wood_added": 0.0392,
+      "ARC-04.wood_total_with_seams": 0.1433,
+      "FUR-02.wood": 0.1083,
+      "FUR-04.wood_frame": 0.1493,
+      "FUR-05.wood_frame": 0.1461,
+      "FUR-13.wood": 0.1102,
+      "ARC-05.fabric_weave": 0.1108,
+      "FUR-07.fabric_weave": 0.1044,
+      "PROP-01.fabric_weave": 0.1188,
+      "PROP-02.fabric_weave": 0.1167,
+      "PROP-03.fabric_weave": 0.1262,
+      "FUR-10.fabric_weave": 0.1218,
+      "metal.highlight_px_total": 689
+    },
+    "coverage_percent": {
+      "ARC-01.wall": 10.9,
+      "ARC-01.ceiling": 11.2,
+      "ARC-01.beam": 10.3,
+      "ARC-01.piers": 10.1,
+      "ARC-03.wood": 12.7,
+      "ARC-04.wood_added": 3.9,
+      "ARC-04.wood_total_with_seams": 14.3,
+      "FUR-02.wood": 10.8,
+      "FUR-04.wood_frame": 14.9,
+      "FUR-05.wood_frame": 14.6,
+      "FUR-13.wood": 11.0,
+      "ARC-05.fabric_weave": 11.1,
+      "FUR-07.fabric_weave": 10.4,
+      "PROP-01.fabric_weave": 11.9,
+      "PROP-02.fabric_weave": 11.7,
+      "PROP-03.fabric_weave": 12.6,
+      "FUR-10.fabric_weave": 12.2,
+      "metal.highlight_px_total": 689
+    },
+    "policy": "禁止逐像素随机噪点、Bayer 抖动、满屏杂色；只使用相邻明度带内 1 阶（少数 2 阶）偏移；焦点区（壁炉/窗/桌面）略密，背景留白。",
+    "texture_zoom": {
+      "file": "texture_zoom_wall_floor_3x.png",
+      "size": [
+        800,
+        738
+      ],
+      "scale": 3,
+      "source_1x_crop": [
+        330,
+        130,
+        590,
+        360
+      ],
+      "source_assets": [
+        "ARC-01",
+        "ARC-03",
+        "ARC-04"
+      ],
+      "note": "3× 最近邻局部放大：上部为 ARC-01 石墙（含石缝/裂纹/崩边/石斑），中段为 ARC-03 木墙裙（1px 木纹/节疤），下部为 ARC-04 木地板（长木纹/节疤/冷缝）。"
+    }
+  },
+  "canvas": {
+    "width": 640,
+    "height": 360,
+    "origin": "top_left",
+    "y_axis": "down",
+    "tile_size": 16,
+    "ui_grid": 8
+  },
+  "palette": {
+    "name": "Apollo",
+    "colors_total": 46,
+    "colors_used": 33,
+    "colors_used_hex": [
+      "#172038",
+      "#19332d",
+      "#1e1d39",
+      "#202e37",
+      "#253a5e",
+      "#25562e",
+      "#341c27",
+      "#394a50",
+      "#3c5e8b",
+      "#468232",
+      "#4d2b32",
+      "#4f8fba",
+      "#577277",
+      "#602c2c",
+      "#73bed3",
+      "#752438",
+      "#75a743",
+      "#7a4841",
+      "#819796",
+      "#a4dddb",
+      "#a53030",
+      "#a8b5b2",
+      "#a8ca58",
+      "#ad7757",
+      "#be772b",
+      "#c09473",
+      "#c7cfcc",
+      "#cf573c",
+      "#d7b594",
+      "#de9e41",
+      "#e7d5b3",
+      "#e8c170",
+      "#ebede9"
+    ],
+    "unused_hex": [
+      "#090a14",
+      "#10141f",
+      "#151d28",
+      "#241527",
+      "#402751",
+      "#411d31",
+      "#7a367b",
+      "#884b2b",
+      "#a23e8c",
+      "#c65197",
+      "#d0da91",
+      "#da863e",
+      "#df84a5"
+    ],
+    "all_palette_exact": true,
+    "alpha": "binary (0 or 255); no anti-aliasing; no semi-transparent pixels",
+    "transparent_rgb_filler": "#172038 (palette navy; no #090a14 anywhere)",
+    "cold_shadows": true,
+    "environment_outline_free": true,
+    "magic_color_roles": {
+      "warm_gold_light": [
+        "#be772b",
+        "#de9e41",
+        "#e8c170"
+      ],
+      "floating_cyan_blue": [
+        "#3c5e8b",
+        "#4f8fba",
+        "#73bed3",
+        "#a4dddb"
+      ],
+      "unlock_purple_red_reserved": [
+        "#7a367b",
+        "#a23e8c",
+        "#c65197"
+      ]
+    }
+  },
+  "preview": {
+    "file": "preview_640x360.png",
+    "size": [
+      640,
+      360
+    ],
+    "mode": "RGB",
+    "background": "opaque 640x360 night arrangement of the 25 P0 assets in v2.1 textured Candleshade style (WIN-04 optional overlay not re-applied because baked into WIN-03)"
+  },
+  "day_night_comparison": {
+    "file": "day_night_comparison_640x360.png",
+    "size": [
+      640,
+      360
+    ],
+    "mode": "RGB",
+    "split_x": 280,
+    "version": "regenerated from v2.1 textured assets",
+    "left": "DAY: same P0 arrangement, day-graded palette, sun key light + pale warm beams, fireplace flame omitted (unlit hearth/logs)",
+    "right": "NIGHT: Candleshade night grade, moon in central arch, cyan-blue hard-band beams, warm-gold fire zone",
+    "purpose": "lighting/style direction lock (Candleshade Keep / 烛影石堡)"
+  },
+  "asset_count": 25,
+  "priority_summary": {
+    "P0": 25,
+    "P1": 0
+  },
+  "folders": {
+    "tiles": "16x16 Candleshade tileset sheet + individual tiles + textured architectural P0 pieces",
+    "windows": "muted red-gold leaded rose windows + gothic triptych + moon/sky overlay",
+    "props": "de-outlined fireplace parts, bookcases, sofa, cat, armchair, coffee table, banners",
+    "light": "cool cyan-blue pre-blended hard-band beams with sparse dust motes + fireplace warm light-band reference",
+    "foreground": "foreground plant (PLANT-01 = FG-01)"
+  },
+  "field_notes": {
+    "anchor_type": "top_left | top_center | center | bottom_center; anchor_px_in_image is in cropped PNG coordinates; anchor_canvas is in the 640x360 scene canvas.",
+    "foot_baseline_y": "y in 640x360 canvas used as foot contact / sorting baseline (null for wall/hanging/light assets).",
+    "placement_canvas": "top-left [x,y] where the cropped PNG is placed on the 640x360 canvas to reproduce the preview.",
+    "has_variants": "true if alternative variant files are included in this pack or paired variant asset exists; variant_notes lists reusable variants planned in the spec.",
+    "type": "full_layer_png | sprite | light_mask_full_canvas (tile assets described in tileset block).",
+    "style_pass": "all 25 P0 assets restyled in place; dimensions, names, anchors, layers and 25-item structure unchanged from v1.0.",
+    "texture_pass": "v2.1 structured grain added without changing alpha silhouette, size, names or anchors; coverage per material in texture_pass.coverage_percent."
+  },
+  "tileset": {
+    "name": "gryf_tileset_16x16",
+    "image": "gryf_tileset_16x16.png",
+    "image_size": [
+      64,
+      64
+    ],
+    "tile_size": [
+      16,
+      16
+    ],
+    "columns": 4,
+    "rows": 4,
+    "margin": 0,
+    "separation": 0,
+    "palette": "Apollo-46",
+    "style": "Candleshade Keep / 烛影石堡",
+    "tiles": [
+      {
+        "id": 0,
+        "name": "wall_slate_01",
+        "group": "wall_slate",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_wall_slate_01_16x16.png",
+        "atlas_coords": [
+          0,
+          0
+        ]
+      },
+      {
+        "id": 1,
+        "name": "wall_slate_02",
+        "group": "wall_slate",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_wall_slate_02_16x16.png",
+        "atlas_coords": [
+          1,
+          0
+        ]
+      },
+      {
+        "id": 2,
+        "name": "wall_slate_03",
+        "group": "wall_slate",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_wall_slate_03_16x16.png",
+        "atlas_coords": [
+          2,
+          0
+        ]
+      },
+      {
+        "id": 3,
+        "name": "wall_slate_04",
+        "group": "wall_slate",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_wall_slate_04_16x16.png",
+        "atlas_coords": [
+          3,
+          0
+        ]
+      },
+      {
+        "id": 4,
+        "name": "wall_warm_01",
+        "group": "wall_warm",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_wall_warm_01_16x16.png",
+        "atlas_coords": [
+          0,
+          1
+        ]
+      },
+      {
+        "id": 5,
+        "name": "wall_warm_02",
+        "group": "wall_warm",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_wall_warm_02_16x16.png",
+        "atlas_coords": [
+          1,
+          1
+        ]
+      },
+      {
+        "id": 6,
+        "name": "beam_01",
+        "group": "beam",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_beam_01_16x16.png",
+        "atlas_coords": [
+          2,
+          1
+        ]
+      },
+      {
+        "id": 7,
+        "name": "beam_02",
+        "group": "beam",
+        "related_asset": "ARC-01",
+        "file": "tile_gryf_beam_02_16x16.png",
+        "atlas_coords": [
+          3,
+          1
+        ]
+      },
+      {
+        "id": 8,
+        "name": "wainscot_top",
+        "group": "wainscot",
+        "related_asset": "ARC-03",
+        "file": "tile_gryf_wainscot_top_16x16.png",
+        "atlas_coords": [
+          0,
+          2
+        ]
+      },
+      {
+        "id": 9,
+        "name": "wainscot_panel",
+        "group": "wainscot",
+        "related_asset": "ARC-03",
+        "file": "tile_gryf_wainscot_panel_16x16.png",
+        "atlas_coords": [
+          1,
+          2
+        ]
+      },
+      {
+        "id": 10,
+        "name": "wainscot_base",
+        "group": "wainscot",
+        "related_asset": "ARC-03",
+        "file": "tile_gryf_wainscot_base_16x16.png",
+        "atlas_coords": [
+          2,
+          2
+        ]
+      },
+      {
+        "id": 11,
+        "name": "floor_plank_01",
+        "group": "floor_plank",
+        "related_asset": "ARC-04",
+        "file": "tile_gryf_floor_plank_01_16x16.png",
+        "atlas_coords": [
+          3,
+          2
+        ]
+      },
+      {
+        "id": 12,
+        "name": "floor_plank_02",
+        "group": "floor_plank",
+        "related_asset": "ARC-04",
+        "file": "tile_gryf_floor_plank_02_16x16.png",
+        "atlas_coords": [
+          0,
+          3
+        ]
+      },
+      {
+        "id": 13,
+        "name": "floor_plank_03",
+        "group": "floor_plank",
+        "related_asset": "ARC-04",
+        "file": "tile_gryf_floor_plank_03_16x16.png",
+        "atlas_coords": [
+          1,
+          3
+        ]
+      },
+      {
+        "id": 14,
+        "name": "floor_plank_04",
+        "group": "floor_plank",
+        "related_asset": "ARC-04",
+        "file": "tile_gryf_floor_plank_04_16x16.png",
+        "atlas_coords": [
+          2,
+          3
+        ]
+      },
+      {
+        "id": 15,
+        "name": "floor_plank_05",
+        "group": "floor_plank",
+        "related_asset": "ARC-04",
+        "file": "tile_gryf_floor_plank_05_16x16.png",
+        "atlas_coords": [
+          3,
+          3
+        ]
+      }
+    ]
+  },
+  "layout_order": [
+    "ARC-01",
+    "ARC-03",
+    "WIN-03",
+    "WIN-01",
+    "WIN-02",
+    "PROP-01",
+    "PROP-02",
+    "PROP-03",
+    "ARC-04",
+    "ARC-05",
+    "ARC-06",
+    "FUR-01",
+    "FUR-02",
+    "FUR-03",
+    "FUR-04",
+    "FUR-05",
+    "FUR-07",
+    "PROP-26",
+    "FUR-10",
+    "FUR-13",
+    "FX-01",
+    "FX-02",
+    "PLANT-01"
+  ],
+  "assets": [
+    {
+      "id": "ARC-01",
+      "name": "arc01_gryf_stone_wall",
+      "name_zh": "弧形石墙 + 拱顶木梁 + 左右剖面石柱",
+      "category": "tiles",
+      "file": "tiles/arc01_gryf_stone_wall_640x258.png",
+      "size": [
+        640,
+        258
+      ],
+      "type": "full_layer_png",
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "placement_canvas": [
+        0,
+        0
+      ],
+      "anchor_canvas": [
+        0,
+        0
+      ],
+      "foot_baseline_y": 244,
+      "suggested_layer": "01_wall",
+      "has_variants": true,
+      "variants_in_pack": [
+        "tile_gryf_wall_slate_01..04_16x16.png",
+        "tile_gryf_wall_warm_01..02_16x16.png"
+      ],
+      "variant_notes": "16px 冷石 4 变体 + 暖石 2 变体；可瓦片化替换整图底",
+      "priority": "P0",
+      "notes": "含弧形石墙（4 档硬边冷/暖石色带）、拱顶暗带、横贯木梁与左右剖面石柱；剖面柱延伸至 y=257。",
+      "related_tiles": [
+        "tile_gryf_wall_slate_01_16x16.png",
+        "tile_gryf_wall_slate_02_16x16.png",
+        "tile_gryf_wall_slate_03_16x16.png",
+        "tile_gryf_wall_slate_04_16x16.png",
+        "tile_gryf_wall_warm_01_16x16.png",
+        "tile_gryf_wall_warm_02_16x16.png",
+        "tile_gryf_beam_01_16x16.png",
+        "tile_gryf_beam_02_16x16.png"
+      ]
+    },
+    {
+      "id": "ARC-03",
+      "name": "arc03_gryf_wainscot",
+      "name_zh": "木墙裙 + 踢脚线",
+      "category": "tiles",
+      "file": "tiles/arc03_gryf_wainscot_597x32.png",
+      "size": [
+        597,
+        32
+      ],
+      "type": "full_layer_png",
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "placement_canvas": [
+        22,
+        212
+      ],
+      "anchor_canvas": [
+        22,
+        212
+      ],
+      "foot_baseline_y": 244,
+      "suggested_layer": "01_wall",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "可换暖区/冷区 2 套；中段可水平循环；拆分为 wainscot_top/panel/base 三块 16px tiles",
+      "priority": "P0",
+      "notes": "覆盖于 01_wall 之上；16px 模块瓦片见 related_tiles（top + 0..n panel + base）。",
+      "related_tiles": [
+        "tile_gryf_wainscot_top_16x16.png",
+        "tile_gryf_wainscot_panel_16x16.png",
+        "tile_gryf_wainscot_base_16x16.png"
+      ]
+    },
+    {
+      "id": "ARC-04",
+      "name": "arc04_gryf_wood_floor",
+      "name_zh": "木质主地板（透视木板）",
+      "category": "tiles",
+      "file": "tiles/arc04_gryf_wood_floor_640x116.png",
+      "size": [
+        640,
+        116
+      ],
+      "type": "full_layer_png",
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "placement_canvas": [
+        0,
+        244
+      ],
+      "anchor_canvas": [
+        0,
+        244
+      ],
+      "foot_baseline_y": 244,
+      "suggested_layer": "04_floor",
+      "has_variants": true,
+      "variants_in_pack": [
+        "tile_gryf_floor_plank_01..05_16x16.png"
+      ],
+      "variant_notes": "16px 地板 5 变体；4 档木色带（DEEPWINE→RUST）",
+      "priority": "P0",
+      "notes": "表面基线 y=244；角色默认脚底线 y=294。整图不含地毯/家具投影，投影随各家具 sprite 提供。",
+      "related_tiles": [
+        "tile_gryf_floor_plank_01_16x16.png",
+        "tile_gryf_floor_plank_02_16x16.png",
+        "tile_gryf_floor_plank_03_16x16.png",
+        "tile_gryf_floor_plank_04_16x16.png",
+        "tile_gryf_floor_plank_05_16x16.png"
+      ]
+    },
+    {
+      "id": "ARC-05",
+      "name": "arc05_gryf_rug",
+      "name_zh": "红金学院地毯（菱形连纹 + 中央奖章 + 流苏）",
+      "category": "tiles",
+      "file": "tiles/arc05_gryf_rug_329x84.png",
+      "size": [
+        329,
+        84
+      ],
+      "type": "sprite",
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        164,
+        0
+      ],
+      "placement_canvas": [
+        156,
+        263
+      ],
+      "anchor_canvas": [
+        320,
+        263
+      ],
+      "foot_baseline_y": 344,
+      "suggested_layer": "05_rug",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "奖章母题可换狮徽/星芒；金边宽窄 2 档；受光由 light 层叠加",
+      "priority": "P0",
+      "notes": "含左右流苏与底边流苏；不含地板投影，保证独立透明。"
+    },
+    {
+      "id": "ARC-06",
+      "name": "arc06_gryf_hearth",
+      "name_zh": "炉前石板（含炉火硬边暖光带）",
+      "category": "tiles",
+      "file": "tiles/arc06_gryf_hearth_109x15.png",
+      "size": [
+        109,
+        15
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        52,
+        14
+      ],
+      "placement_canvas": [
+        38,
+        241
+      ],
+      "anchor_canvas": [
+        90,
+        255
+      ],
+      "foot_baseline_y": 255,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "常规/旺火两套受光（当前为旺火版）",
+      "priority": "P0",
+      "notes": "叠放顺序在 FUR-01 下方；前缘 y=255。"
+    },
+    {
+      "id": "WIN-01",
+      "name": "win01_gryf_rose_window_left",
+      "name_zh": "左圆形玫瑰窗（红金铅条彩玻璃 + 8 石棂）",
+      "category": "windows",
+      "file": "windows/win01_gryf_rose_window_left_91x91.png",
+      "size": [
+        91,
+        91
+      ],
+      "type": "sprite",
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        45,
+        45
+      ],
+      "placement_canvas": [
+        45,
+        41
+      ],
+      "anchor_canvas": [
+        90,
+        86
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "02_windows",
+      "has_variants": true,
+      "variants_in_pack": [
+        "win02_gryf_rose_window_right"
+      ],
+      "variant_notes": "位序 variant 0；与 WIN-02（variant 3）成对可互换；中心红宝石可换金/米色",
+      "priority": "P0",
+      "notes": "无月亮意象：8 根石棂 + 石质八边形中心凸饰 + 红金铅条玻璃。"
+    },
+    {
+      "id": "WIN-02",
+      "name": "win02_gryf_rose_window_right",
+      "name_zh": "右圆形玫瑰窗（红金铅条彩玻璃 + 8 石棂）",
+      "category": "windows",
+      "file": "windows/win02_gryf_rose_window_right_91x91.png",
+      "size": [
+        91,
+        91
+      ],
+      "type": "sprite",
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        45,
+        45
+      ],
+      "placement_canvas": [
+        463,
+        41
+      ],
+      "anchor_canvas": [
+        508,
+        86
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "02_windows",
+      "has_variants": true,
+      "variants_in_pack": [
+        "win01_gryf_rose_window_left"
+      ],
+      "variant_notes": "位序 variant 3；与 WIN-01 成对，可用作左右镜像/换位",
+      "priority": "P0",
+      "notes": "无月亮意象；与 WIN-01 共用绘制参数（R=44, 8 石棂）。"
+    },
+    {
+      "id": "WIN-03",
+      "name": "win03_gryf_gothic_triptych",
+      "name_zh": "中央三联高拱窗组（石拱框 + 三联玻璃 + 石棂 + 窗台）",
+      "category": "windows",
+      "file": "windows/win03_gryf_gothic_triptych_213x166.png",
+      "size": [
+        213,
+        166
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        106,
+        150
+      ],
+      "placement_canvas": [
+        204,
+        21
+      ],
+      "anchor_canvas": [
+        310,
+        171
+      ],
+      "foot_baseline_y": 171,
+      "suggested_layer": "02_windows",
+      "has_variants": true,
+      "variants_in_pack": [
+        "win04_gryf_moon_sky_59x56.png"
+      ],
+      "variant_notes": "含唯一满月夜空烘焙；可用 WIN-04 作为替换/动画覆盖层；玻璃 seed 2 套",
+      "priority": "P0",
+      "notes": "尺寸含窗台牛腿至 y=186；底边基线 y=171（窗台线）。"
+    },
+    {
+      "id": "WIN-04",
+      "name": "win04_gryf_moon_sky",
+      "name_zh": "中央拱顶夜空 + 唯一满月（含星点）",
+      "category": "windows",
+      "file": "windows/win04_gryf_moon_sky_59x56.png",
+      "size": [
+        59,
+        56
+      ],
+      "type": "sprite",
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "placement_canvas": [
+        281,
+        32
+      ],
+      "anchor_canvas": [
+        281,
+        32
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "02_windows",
+      "has_variants": true,
+      "variants_in_pack": [
+        "win03_gryf_gothic_triptych (baked moon/sky)"
+      ],
+      "variant_notes": "与 WIN-03 内烘焙夜空互为替换；月相 2–3 帧、星点 2 套可扩展",
+      "priority": "P0",
+      "notes": "唯一月亮：月心 (310,57)，半径约 10px；叠加于 WIN-03 同一位置即可替换烘焙版。",
+      "moon_center_canvas": [
+        310,
+        57
+      ]
+    },
+    {
+      "id": "FUR-01",
+      "name": "fur01_gryf_fireplace_body",
+      "name_zh": "壁炉主体（烟囱胸墙 + 石框 + 炉膛 + 炉架/炉栅 + 木柴）",
+      "category": "props",
+      "file": "props/fur01_gryf_fireplace_body_113x118.png",
+      "size": [
+        113,
+        118
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        55,
+        117
+      ],
+      "placement_canvas": [
+        35,
+        127
+      ],
+      "anchor_canvas": [
+        90,
+        244
+      ],
+      "foot_baseline_y": 244,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "宽 96/112/128 三档；受火暖石 4 阶；炉膛砖纹 2 套",
+      "priority": "P0",
+      "notes": "不含壁炉台 FUR-02、炉火 FUR-03、炉前石板 ARC-06 与 P1 壁炉台陈设。"
+    },
+    {
+      "id": "FUR-02",
+      "name": "fur02_gryf_mantel",
+      "name_zh": "壁炉台（木搁板 + 线脚 + 牛腿 + 端头石托）",
+      "category": "props",
+      "file": "props/fur02_gryf_mantel_131x19.png",
+      "size": [
+        131,
+        19
+      ],
+      "type": "sprite",
+      "anchor_type": "top_left",
+      "anchor_px_in_image": [
+        0,
+        0
+      ],
+      "placement_canvas": [
+        25,
+        163
+      ],
+      "anchor_canvas": [
+        25,
+        163
+      ],
+      "foot_baseline_y": 181,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "长 112/131/160；木色 2 套",
+      "priority": "P0",
+      "notes": "承物面 y=163；叠放于 FUR-01 之上。"
+    },
+    {
+      "id": "FUR-03",
+      "name": "fur03_gryf_fire",
+      "name_zh": "炉火火焰（多层火舌 + 余烬 + 炽热炉床）",
+      "category": "props",
+      "file": "props/fur03_gryf_fire_52x25.png",
+      "size": [
+        52,
+        25
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        25,
+        24
+      ],
+      "placement_canvas": [
+        65,
+        217
+      ],
+      "anchor_canvas": [
+        90,
+        241
+      ],
+      "foot_baseline_y": 241,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "单帧静态；4 帧循环（8–10fps）与火势小/旺 2 档可按同锚点扩展",
+      "priority": "P0",
+      "notes": "叠放于 FUR-01 炉口内；尺寸按实际非透明包围盒。"
+    },
+    {
+      "id": "FUR-04",
+      "name": "fur04_gryf_bookcase_left",
+      "name_zh": "左高书架（檐口 + 5 层书格 + 踢脚）",
+      "category": "props",
+      "file": "props/fur04_gryf_bookcase_left_55x161.png",
+      "size": [
+        55,
+        161
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        27,
+        160
+      ],
+      "placement_canvas": [
+        150,
+        85
+      ],
+      "anchor_canvas": [
+        177,
+        245
+      ],
+      "foot_baseline_y": 245,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "书脊暖色组 4 套；满架/缺书 2 态；5 层/4 层 2 式",
+      "priority": "P0",
+      "notes": "含书脊/书堆烘焙；书架顶 P1 摆件（猫头鹰、书堆）未包含。"
+    },
+    {
+      "id": "FUR-05",
+      "name": "fur05_gryf_bookcase_right",
+      "name_zh": "右高书架（檐口 + 5 层书格 + 踢脚）",
+      "category": "props",
+      "file": "props/fur05_gryf_bookcase_right_65x167.png",
+      "size": [
+        65,
+        167
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        32,
+        166
+      ],
+      "placement_canvas": [
+        552,
+        79
+      ],
+      "anchor_canvas": [
+        584,
+        245
+      ],
+      "foot_baseline_y": 245,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "与 FUR-04 共用书脊图集；可换垂蔓/浑天仪顶饰",
+      "priority": "P0",
+      "notes": "含书脊/层板小盆栽（P1 元素）烘焙；书架顶 P1 摆件未包含。"
+    },
+    {
+      "id": "FUR-07",
+      "name": "fur07_gryf_sofa",
+      "name_zh": "深红丝绒三人沙发（拉扣靠背 + 金滚边 + 卷臂 + 抱枕/披毯烘焙）",
+      "category": "props",
+      "file": "props/fur07_gryf_sofa_165x90.png",
+      "size": [
+        165,
+        90
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        82,
+        80
+      ],
+      "placement_canvas": [
+        238,
+        202
+      ],
+      "anchor_canvas": [
+        320,
+        282
+      ],
+      "foot_baseline_y": 282,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "3 人/2 人；深红/酒红/金 3 色；有猫压痕/无猫 2 套坐垫",
+      "priority": "P0",
+      "notes": "含接触投影、抱枕与披毯烘焙；黑猫 PROP-26 为独立 sprite，须叠于右坐垫同一画布坐标。资产高度含投影至 y=291。"
+    },
+    {
+      "id": "PROP-26",
+      "name": "prop26_gryf_cat_sleeping",
+      "name_zh": "黑猫（蜷睡在沙发右坐垫）",
+      "category": "props",
+      "file": "props/prop26_gryf_cat_sleeping_39x24.png",
+      "size": [
+        39,
+        24
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        19,
+        17
+      ],
+      "placement_canvas": [
+        326,
+        235
+      ],
+      "anchor_canvas": [
+        345,
+        252
+      ],
+      "foot_baseline_y": 252,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "蜷睡呼吸 2 帧；抬头/摆尾各 2 帧可扩展",
+      "priority": "P0",
+      "notes": "含接触阴影、坐垫压痕、滚边下陷与尾巴；须叠加于 FUR-07 右上对应位置（画布锚点 345,252）。"
+    },
+    {
+      "id": "FUR-10",
+      "name": "fur10_gryf_armchair",
+      "name_zh": "琥珀金扶手椅（翼背 + 拉扣 + 卷臂 + 酒红靠枕烘焙）",
+      "category": "props",
+      "file": "props/fur10_gryf_armchair_85x93.png",
+      "size": [
+        85,
+        93
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        42,
+        85
+      ],
+      "placement_canvas": [
+        466,
+        197
+      ],
+      "anchor_canvas": [
+        508,
+        282
+      ],
+      "foot_baseline_y": 282,
+      "suggested_layer": "06_furniture_back",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "翼背/圆背 2 型；金/酒红 2 色；靠枕可拆",
+      "priority": "P0",
+      "notes": "含接触投影与酒红金边靠枕烘焙；资产高度含投影至 y=289。"
+    },
+    {
+      "id": "FUR-13",
+      "name": "fur13_gryf_coffee_table",
+      "name_zh": "茶几（透视桌面 + 抽屉 + 车旋腿 + 下层搁板）",
+      "category": "props",
+      "file": "props/fur13_gryf_coffee_table_113x43.png",
+      "size": [
+        113,
+        43
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        56,
+        39
+      ],
+      "placement_canvas": [
+        290,
+        270
+      ],
+      "anchor_canvas": [
+        346,
+        309
+      ],
+      "foot_baseline_y": 309,
+      "suggested_layer": "07_props_mid",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "长 88/105/130；单层/双层；抽屉开/合 2 态；桌面静物 P1 另件",
+      "priority": "P0",
+      "notes": "含接触投影、下层书堆与小藤篮/线团烘焙；桌面承物线 y=277（桌面 P1 静物未包含）。"
+    },
+    {
+      "id": "PROP-01",
+      "name": "prop01_gryf_banner_left",
+      "name_zh": "左短狮旗（红底金边 + 24×18 狮徽 + 木杆流苏）",
+      "category": "props",
+      "file": "props/prop01_gryf_banner_left_50x49.png",
+      "size": [
+        50,
+        49
+      ],
+      "type": "sprite",
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        24,
+        3
+      ],
+      "placement_canvas": [
+        156,
+        16
+      ],
+      "anchor_canvas": [
+        180,
+        19
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "03_wall_decor",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "燕尾/尖尾 2 形；狮徽正向/镜像；杆长 2 档；可 2 帧轻摆",
+      "priority": "P0",
+      "notes": "狮徽正向；木杆 y=17–20，挂环/流苏完整。"
+    },
+    {
+      "id": "PROP-02",
+      "name": "prop02_gryf_banner_middle",
+      "name_zh": "中长狮挂毯（深红底金边 + 狮徽 + 金星金冠 + 尖尾）",
+      "category": "props",
+      "file": "props/prop02_gryf_banner_middle_48x101.png",
+      "size": [
+        48,
+        101
+      ],
+      "type": "sprite",
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        23,
+        1
+      ],
+      "placement_canvas": [
+        410,
+        35
+      ],
+      "anchor_canvas": [
+        433,
+        36
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "03_wall_decor",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "尖尾/平尾；金星数量 3/1；无冠版",
+      "priority": "P0",
+      "notes": "含木杆、三颗金星、金线与金冠。"
+    },
+    {
+      "id": "PROP-03",
+      "name": "prop03_gryf_banner_right",
+      "name_zh": "右短狮旗（红底金边 + 狮徽镜像 + 木杆流苏）",
+      "category": "props",
+      "file": "props/prop03_gryf_banner_right_48x47.png",
+      "size": [
+        48,
+        47
+      ],
+      "type": "sprite",
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        23,
+        1
+      ],
+      "placement_canvas": [
+        566,
+        15
+      ],
+      "anchor_canvas": [
+        589,
+        16
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "03_wall_decor",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "狮徽正向/镜像 2 态；可 2 帧轻摆",
+      "priority": "P0",
+      "notes": "狮徽镜像；与 PROP-01 共用狮徽与木杆样式。"
+    },
+    {
+      "id": "PLANT-01",
+      "name": "plant01_gryf_foreground_plant",
+      "name_zh": "右前景大叶盆栽（酒红金边釉盆 + 大叶 + 垂蔓）",
+      "category": "foreground",
+      "file": "foreground/plant01_gryf_foreground_plant_74x109.png",
+      "size": [
+        74,
+        109
+      ],
+      "type": "sprite",
+      "anchor_type": "bottom_center",
+      "anchor_px_in_image": [
+        40,
+        103
+      ],
+      "placement_canvas": [
+        566,
+        214
+      ],
+      "anchor_canvas": [
+        606,
+        317
+      ],
+      "foot_baseline_y": 317,
+      "suggested_layer": "09_props_front",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "叶簇 2 套；盆色酒红/琥珀金/赤陶 3 套；2–3 帧轻摆",
+      "priority": "P0",
+      "notes": "=FG-01；含接触投影；最右叶片按 640 画布裁切（原像素超出画布右缘）；无碰撞。"
+    },
+    {
+      "id": "FX-01",
+      "name": "fx01_gryf_beam_right_rose",
+      "name_zh": "右圆窗主光柱（3 层嵌套硬边冷光带）",
+      "category": "light",
+      "file": "light/fx01_gryf_beam_right_rose_200x296.png",
+      "size": [
+        200,
+        296
+      ],
+      "type": "sprite",
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        178,
+        13
+      ],
+      "placement_canvas": [
+        337,
+        64
+      ],
+      "anchor_canvas": [
+        515,
+        77
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "08_beams",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "宽度/亮度 2 档；可拆外/中/芯 3 子层；关闭/半强/全强 3 态",
+      "priority": "P0",
+      "notes": "Candleshade 冷青蓝硬边 3 级光带 + 4 颗 1px 青白浮尘；基于 P0 基准预混合并量化回 Apollo；普通 Alpha/Mix 叠放（勿再 additive/screen）；位于家具层之上、前景盆栽之下。"
+    },
+    {
+      "id": "FX-02",
+      "name": "fx02_gryf_beam_center_moon",
+      "name_zh": "中央月亮光柱（3 层嵌套硬边冷光带）",
+      "category": "light",
+      "file": "light/fx02_gryf_beam_center_moon_177x310.png",
+      "size": [
+        177,
+        310
+      ],
+      "type": "sprite",
+      "anchor_type": "top_center",
+      "anchor_px_in_image": [
+        161,
+        8
+      ],
+      "placement_canvas": [
+        148,
+        50
+      ],
+      "anchor_canvas": [
+        309,
+        58
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "08_beams",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "宽度/亮度 2 档；可与 WIN-04 月相联动",
+      "priority": "P0",
+      "notes": "Candleshade 冷青蓝硬边 3 级光带 + 4 颗 1px 青白浮尘；基于 P0 基准预混合并量化回 Apollo；与 FX-01 无重叠；置于 08_beams 层。"
+    },
+    {
+      "id": "FX-03",
+      "name": "fx03_gryf_fire_warm_bands",
+      "name_zh": "壁炉暖光硬边光带（4 级分区参考/遮罩）",
+      "category": "light",
+      "file": "light/fx03_gryf_fire_warm_bands_640x360.png",
+      "size": [
+        640,
+        360
+      ],
+      "type": "light_mask_full_canvas",
+      "anchor_type": "center",
+      "anchor_px_in_image": [
+        90,
+        226
+      ],
+      "placement_canvas": [
+        0,
+        0
+      ],
+      "anchor_canvas": [
+        90,
+        226
+      ],
+      "foot_baseline_y": null,
+      "suggested_layer": "01_wall/04_floor/06_furniture_back/07_props_mid (baked)",
+      "has_variants": false,
+      "variants_in_pack": [],
+      "variant_notes": "火势小/中/旺 3 档 = 暖区半径与色阶级数变化",
+      "priority": "P0",
+      "notes": "实际场景中已烘焙于 base 资产（石墙/地板/壁炉）；本 PNG 为全画布 640×360 的 4 级硬边暖光分区参考与 Shader 遮罩（alpha 即分区，中心 (90,226)），不建议直接正常叠加。"
+    }
+  ],
+  "validation": {
+    "total_png_files": 45,
+    "asset_pngs": 42,
+    "preview_pngs": 2,
+    "texture_zoom_pngs": 1,
+    "tile_png_files": 16,
+    "palette_non_apollo_colors": [],
+    "binary_alpha_ok": true,
+    "pure_black_px_in_asset_pngs": 0,
+    "pure_black_px_raw_rgb_all_pngs": 0,
+    "issues": []
+  }
+}

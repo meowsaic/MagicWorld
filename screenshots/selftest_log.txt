@@ -1,0 +1,39 @@
+=== MagicWorld 格兰芬多休息室 自测 (Godot 4.3-stable (official)) ===
+PASS  engine_version_4.3  4.3-stable (official)
+PASS  viewport_logical_640x360  visible_rect=(640, 360)
+PASS  window_override_1280x720  window_size=(1280, 720)
+PASS  actual_window_1280x720  window_size=(1280, 720)
+PASS  stretch_mode_canvas_items  canvas_items
+PASS  stretch_scale_mode_integer  integer
+PASS  stretch_aspect_keep  keep
+PASS  texture_filter_nearest  default_texture_filter=0
+PASS  pixel_snap_transforms  snap_2d_transforms_to_pixel=true
+PASS  pixel_snap_vertices  snap_2d_vertices_to_pixel=true
+PASS  seven_layers_count  ["背景", "建筑", "家具", "角色", "前景", "光效", "UI"]
+PASS  seven_layer_node_types  1:背景(Node2D) 2:建筑(Node2D) 3:家具(Node2D) 4:角色(Node2D) 5:前景(Node2D) 6:光效(Node2D) 7:UI(CanvasLayer) 
+PASS  tilemaplayer_砖墙  cells=560 tileset=res://resources/tilesets/wall_tileset_pack16.tres pos=(0, 0)
+PASS  tilemaplayer_木墙裙  cells=80 tileset=res://resources/tilesets/wall_tileset_pack16.tres pos=(0, 212)
+PASS  tilemaplayer_地面  cells=320 tileset=res://resources/tilesets/floor_tileset_arc04.tres pos=(0, 244)
+PASS  tilemaplayer_地毯  cells=126 tileset=res://resources/tilesets/rug_tileset_arc05.tres pos=(156, 263)
+PASS  ysort_world_enabled  YSort_World.y_sort_enabled=true
+PASS  ysort_furniture_layer_enabled  Layer3_家具.y_sort_enabled=true
+PASS  ysort_character_layer_enabled  Layer4_角色.y_sort_enabled=true
+PASS  camera_fixed_single_screen  pos=(320, 180) zoom=(1, 1) parent=格兰芬多休息室
+PASS  character_frame_32x48  frame=32x48 hframes=4 vframes=1
+PASS  character_start_foot_baseline_294  pos=(232, 294)
+PASS  F1_opens_layer_panel  panel_open=true panel_visible=true
+PASS  F1_closes_layer_panel  panel_open=false panel_visible=false
+PASS  key_1_toggles_layer_背景  hide=true show=true
+PASS  key_2_toggles_layer_建筑  hide=true show=true
+PASS  key_3_toggles_layer_家具  hide=true show=true
+PASS  key_4_toggles_layer_角色  hide=true show=true
+PASS  key_5_toggles_layer_前景  hide=true show=true
+PASS  key_6_toggles_layer_光效  hide=true show=true
+PASS  key_7_toggles_layer_UI  hide=true show=true
+PASS  D_moves_right  x 232.0 -> 270.7
+PASS  D_faces_right  facing=1 flip_h=false frame=0
+PASS  A_moves_left  x 270.7 -> 230.7
+PASS  A_faces_left  facing=-1 flip_h=true frame=0
+PASS  R_resets_character_position  pos=(232, 294) facing=1
+PASS  R_resets_all_layers_and_panel  all_visible=true panel_open=false
+SELFTEST_RESULT pass=37 fail=0

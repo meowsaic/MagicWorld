@@ -1,0 +1,35 @@
+; Engine configuration file.
+; MagicWorld · 格兰芬多休息室（Gryffindor Common Room）P0 测试场景
+; 规格：640×360 逻辑视口 / 1280×720 窗口 / 整数缩放 / Nearest / 2D 像素对齐
+
+config_version=5
+
+[application]
+
+config/name="MagicWorld · 格兰芬多休息室"
+config/description="格兰芬多休息室 P0 测试场景（v2.1 烛影石堡资产包 · Godot 4.3）"
+run/main_scene="res://scenes/gryffindor_common_room.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.0901961, 0.12549, 0.219608, 1)
+config/quit_on_go_back=false
+
+[display]
+
+window/size/viewport_width=640
+window/size/viewport_height=360
+window/size/window_width_override=1280
+window/size/window_height_override=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/stretch/scale_mode="integer"
+window/size/resizable=true
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=0
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true
+environment/defaults/default_clear_color=Color(0.0901961, 0.12549, 0.219608, 1)
