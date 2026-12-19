@@ -1,0 +1,820 @@
+{
+  "version": 1,
+  "scene": "res://scenes/castle_grounds.tscn",
+  "title": "城堡外场地（夜间）· 分层占位美术清单",
+  "engine": "Godot 4.8-stable",
+  "art_swap_rule": "正式美术只需替换 assets/castle_grounds/ 下同名同尺寸 PNG；若尺寸或摆位变化，同步更新本文件对应槽位的 size / position，运行时脚本按本清单加载。",
+  "display": {
+    "logical": [
+      640,
+      360
+    ],
+    "window": [
+      1280,
+      720
+    ],
+    "stretch_mode": "canvas_items",
+    "stretch_aspect": "keep",
+    "scale_mode": "integer",
+    "texture_filter": "nearest",
+    "snap_2d_transforms_to_pixel": true,
+    "snap_2d_vertices_to_pixel": true
+  },
+  "world": {
+    "size": [
+      1920,
+      360
+    ],
+    "horizon_y": 244,
+    "walk_line_y": 300,
+    "camera_limits": {
+      "left": 0,
+      "top": 0,
+      "right": 1920,
+      "bottom": 360
+    }
+  },
+  "layers": [
+    {
+      "id": "l00_far_sky",
+      "title": "① 远景：夜空星月 + 远景城堡塔楼（双层视差 0.05 / 0.15）",
+      "node": "ParallaxLayers/L00_FarSky",
+      "kind": "parallax_group",
+      "planes": [
+        {
+          "id": "l00a_sky",
+          "node": "L00a_Sky",
+          "scroll_scale": [
+            0.05,
+            0.05
+          ],
+          "z_index": -100,
+          "repeat_size": [
+            0,
+            0
+          ],
+          "repeat_times": 1,
+          "autoscroll": [
+            0,
+            0
+          ],
+          "slots": [
+            {
+              "id": "sky_night",
+              "node": "Slot_sky_night",
+              "file": "l00_far_sky/sky_night_stars_moon_720x360.png",
+              "size": [
+                720,
+                360
+              ],
+              "position": [
+                0,
+                0
+              ],
+              "origin": "top_left"
+            }
+          ]
+        },
+        {
+          "id": "l00b_far_castle",
+          "node": "L00b_FarCastle",
+          "scroll_scale": [
+            0.15,
+            0.15
+          ],
+          "z_index": -95,
+          "repeat_size": [
+            0,
+            0
+          ],
+          "repeat_times": 1,
+          "autoscroll": [
+            0,
+            0
+          ],
+          "slots": [
+            {
+              "id": "far_castle_towers",
+              "node": "Slot_far_castle_towers",
+              "file": "l00_far_sky/far_castle_towers_896x360.png",
+              "size": [
+                896,
+                360
+              ],
+              "position": [
+                0,
+                0
+              ],
+              "origin": "top_left"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "l01_mid_wall_bridge",
+      "title": "② 中景：城墙、瞭望塔、拱桥剪影（视差 0.50）",
+      "node": "ParallaxLayers/L01_MidWallBridge",
+      "kind": "parallax2d",
+      "scroll_scale": [
+        0.5,
+        0.5
+      ],
+      "z_index": -80,
+      "repeat_size": [
+        0,
+        0
+      ],
+      "repeat_times": 1,
+      "autoscroll": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "id": "mid_wall_bridge",
+          "node": "Slot_mid_wall_bridge",
+          "file": "l01_mid_wall_bridge/mid_wall_watchtowers_bridge_1280x360.png",
+          "size": [
+            1280,
+            360
+          ],
+          "position": [
+            0,
+            0
+          ],
+          "origin": "top_left"
+        }
+      ]
+    },
+    {
+      "id": "l02_ground",
+      "title": "③ 可玩地面：草坪、溪流、石板路、石桥桥面（世界层 1.0，按槽位顺序叠放）",
+      "node": "Ground",
+      "kind": "world_ground",
+      "z_index": -10,
+      "scroll_scale": [
+        1.0,
+        1.0
+      ],
+      "slots": [
+        {
+          "id": "ground_lawn",
+          "node": "Slot_ground_lawn",
+          "file": "l02_ground/ground_lawn_1920x116.png",
+          "size": [
+            1920,
+            116
+          ],
+          "position": [
+            0,
+            244
+          ],
+          "origin": "top_left"
+        },
+        {
+          "id": "ground_stream",
+          "node": "Slot_ground_stream",
+          "file": "l02_ground/ground_stream_160x116.png",
+          "size": [
+            160,
+            116
+          ],
+          "position": [
+            1016,
+            244
+          ],
+          "origin": "top_left"
+        },
+        {
+          "id": "ground_path",
+          "node": "Slot_ground_path",
+          "file": "l02_ground/ground_path_1920x64.png",
+          "size": [
+            1920,
+            64
+          ],
+          "position": [
+            0,
+            268
+          ],
+          "origin": "top_left"
+        },
+        {
+          "id": "ground_bridge_deck",
+          "node": "Slot_ground_bridge_deck",
+          "file": "l02_ground/ground_bridge_deck_200x60.png",
+          "size": [
+            200,
+            60
+          ],
+          "position": [
+            988,
+            266
+          ],
+          "origin": "top_left"
+        }
+      ]
+    },
+    {
+      "id": "l03_props",
+      "title": "④ 道具层（与角色共用 World_YSort，按脚底 y 排序遮挡）",
+      "node": "World_YSort",
+      "kind": "ysort_world",
+      "z_index": 0,
+      "scroll_scale": [
+        1.0,
+        1.0
+      ],
+      "slots": [
+        {
+          "id": "tree_01",
+          "node": "Prop_tree_01",
+          "file": "l03_props/prop_tree_night_96x140.png",
+          "size": [
+            96,
+            140
+          ],
+          "position": [
+            72,
+            282
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "tree_02",
+          "node": "Prop_tree_02",
+          "file": "l03_props/prop_tree_night_96x140.png",
+          "size": [
+            96,
+            140
+          ],
+          "position": [
+            430,
+            276
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "tree_03",
+          "node": "Prop_tree_03",
+          "file": "l03_props/prop_tree_night_96x140.png",
+          "size": [
+            96,
+            140
+          ],
+          "position": [
+            1452,
+            278
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "tree_04",
+          "node": "Prop_tree_04",
+          "file": "l03_props/prop_tree_night_96x140.png",
+          "size": [
+            96,
+            140
+          ],
+          "position": [
+            1892,
+            286
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "gatehouse_01",
+          "node": "Prop_gatehouse_01",
+          "file": "l03_props/prop_gatehouse_208x168.png",
+          "size": [
+            208,
+            168
+          ],
+          "position": [
+            1730,
+            290
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "hedge_01",
+          "node": "Prop_hedge_01",
+          "file": "l03_props/prop_hedge_96x46.png",
+          "size": [
+            96,
+            46
+          ],
+          "position": [
+            300,
+            274
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "hedge_02",
+          "node": "Prop_hedge_02",
+          "file": "l03_props/prop_hedge_96x46.png",
+          "size": [
+            96,
+            46
+          ],
+          "position": [
+            620,
+            276
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "hedge_03",
+          "node": "Prop_hedge_03",
+          "file": "l03_props/prop_hedge_96x46.png",
+          "size": [
+            96,
+            46
+          ],
+          "position": [
+            716,
+            336
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "hedge_04",
+          "node": "Prop_hedge_04",
+          "file": "l03_props/prop_hedge_96x46.png",
+          "size": [
+            96,
+            46
+          ],
+          "position": [
+            1364,
+            274
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "hedge_05",
+          "node": "Prop_hedge_05",
+          "file": "l03_props/prop_hedge_96x46.png",
+          "size": [
+            96,
+            46
+          ],
+          "position": [
+            1470,
+            338
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "hedge_06",
+          "node": "Prop_hedge_06",
+          "file": "l03_props/prop_hedge_96x46.png",
+          "size": [
+            96,
+            46
+          ],
+          "position": [
+            62,
+            332
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "lowwall_01",
+          "node": "Prop_lowwall_01",
+          "file": "l03_props/prop_low_stone_wall_128x34.png",
+          "size": [
+            128,
+            34
+          ],
+          "position": [
+            150,
+            270
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "lowwall_02",
+          "node": "Prop_lowwall_02",
+          "file": "l03_props/prop_low_stone_wall_128x34.png",
+          "size": [
+            128,
+            34
+          ],
+          "position": [
+            520,
+            270
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "lowwall_03",
+          "node": "Prop_lowwall_03",
+          "file": "l03_props/prop_low_stone_wall_128x34.png",
+          "size": [
+            128,
+            34
+          ],
+          "position": [
+            850,
+            272
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "lowwall_04",
+          "node": "Prop_lowwall_04",
+          "file": "l03_props/prop_low_stone_wall_128x34.png",
+          "size": [
+            128,
+            34
+          ],
+          "position": [
+            376,
+            340
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "lowwall_05",
+          "node": "Prop_lowwall_05",
+          "file": "l03_props/prop_low_stone_wall_128x34.png",
+          "size": [
+            128,
+            34
+          ],
+          "position": [
+            1218,
+            340
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "lowwall_06",
+          "node": "Prop_lowwall_06",
+          "file": "l03_props/prop_low_stone_wall_128x34.png",
+          "size": [
+            128,
+            34
+          ],
+          "position": [
+            1580,
+            340
+          ],
+          "origin": "bottom_center",
+          "flip_h": true,
+          "y_sort": true
+        },
+        {
+          "id": "bridge_rail_back",
+          "node": "Prop_bridge_rail_back",
+          "file": "l03_props/prop_bridge_railing_back_200x28.png",
+          "size": [
+            200,
+            28
+          ],
+          "position": [
+            1088,
+            278
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        },
+        {
+          "id": "lamppost_01",
+          "node": "Prop_lamppost_01",
+          "file": "l03_props/prop_lamppost_20x72.png",
+          "size": [
+            20,
+            72
+          ],
+          "position": [
+            196,
+            322
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true,
+          "glow": {
+            "node": "Glow",
+            "file": "l03_props/prop_lamp_glow_64x64.png",
+            "size": [
+              64,
+              64
+            ],
+            "position": [
+              0,
+              -57
+            ],
+            "origin": "center",
+            "blend": "add"
+          }
+        },
+        {
+          "id": "lamppost_02",
+          "node": "Prop_lamppost_02",
+          "file": "l03_props/prop_lamppost_20x72.png",
+          "size": [
+            20,
+            72
+          ],
+          "position": [
+            478,
+            280
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true,
+          "glow": {
+            "node": "Glow",
+            "file": "l03_props/prop_lamp_glow_64x64.png",
+            "size": [
+              64,
+              64
+            ],
+            "position": [
+              0,
+              -57
+            ],
+            "origin": "center",
+            "blend": "add"
+          }
+        },
+        {
+          "id": "lamppost_03",
+          "node": "Prop_lamppost_03",
+          "file": "l03_props/prop_lamppost_20x72.png",
+          "size": [
+            20,
+            72
+          ],
+          "position": [
+            936,
+            282
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true,
+          "glow": {
+            "node": "Glow",
+            "file": "l03_props/prop_lamp_glow_64x64.png",
+            "size": [
+              64,
+              64
+            ],
+            "position": [
+              0,
+              -57
+            ],
+            "origin": "center",
+            "blend": "add"
+          }
+        },
+        {
+          "id": "lamppost_04",
+          "node": "Prop_lamppost_04",
+          "file": "l03_props/prop_lamppost_20x72.png",
+          "size": [
+            20,
+            72
+          ],
+          "position": [
+            1236,
+            322
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true,
+          "glow": {
+            "node": "Glow",
+            "file": "l03_props/prop_lamp_glow_64x64.png",
+            "size": [
+              64,
+              64
+            ],
+            "position": [
+              0,
+              -57
+            ],
+            "origin": "center",
+            "blend": "add"
+          }
+        },
+        {
+          "id": "lamppost_05",
+          "node": "Prop_lamppost_05",
+          "file": "l03_props/prop_lamppost_20x72.png",
+          "size": [
+            20,
+            72
+          ],
+          "position": [
+            1556,
+            282
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true,
+          "glow": {
+            "node": "Glow",
+            "file": "l03_props/prop_lamp_glow_64x64.png",
+            "size": [
+              64,
+              64
+            ],
+            "position": [
+              0,
+              -57
+            ],
+            "origin": "center",
+            "blend": "add"
+          }
+        },
+        {
+          "id": "lamppost_06",
+          "node": "Prop_lamppost_06",
+          "file": "l03_props/prop_lamppost_20x72.png",
+          "size": [
+            20,
+            72
+          ],
+          "position": [
+            1856,
+            324
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true,
+          "glow": {
+            "node": "Glow",
+            "file": "l03_props/prop_lamp_glow_64x64.png",
+            "size": [
+              64,
+              64
+            ],
+            "position": [
+              0,
+              -57
+            ],
+            "origin": "center",
+            "blend": "add"
+          }
+        },
+        {
+          "id": "bridge_rail_front",
+          "node": "Prop_bridge_rail_front",
+          "file": "l03_props/prop_bridge_railing_front_200x42.png",
+          "size": [
+            200,
+            42
+          ],
+          "position": [
+            1088,
+            328
+          ],
+          "origin": "bottom_center",
+          "flip_h": false,
+          "y_sort": true
+        }
+      ]
+    },
+    {
+      "id": "l04_character",
+      "title": "⑤ 角色层：32×48 占位学徒（与道具同处 World_YSort；A/D 或 ←/→ 左右移动）",
+      "container": "World_YSort",
+      "node": "World_YSort/Player",
+      "kind": "character_ysort",
+      "z_index": 0,
+      "scroll_scale": [
+        1.0,
+        1.0
+      ],
+      "file": "l04_character/char_apprentice_walk_4f_32x48.png",
+      "size": [
+        128,
+        48
+      ],
+      "frame_size": [
+        32,
+        48
+      ],
+      "frames": 4,
+      "start": [
+        150,
+        300
+      ],
+      "walk_line_y": 300,
+      "speed": 88.0,
+      "min_x": 20.0,
+      "max_x": 1900.0,
+      "walk_frame_time": 0.12
+    },
+    {
+      "id": "l05_foreground",
+      "title": "⑥ 前景：灌木/垂枝剪影（视差 1.25，快于世界层）",
+      "node": "ParallaxLayers/L05_Foreground",
+      "kind": "parallax2d",
+      "scroll_scale": [
+        1.25,
+        1.25
+      ],
+      "z_index": 50,
+      "repeat_size": [
+        0,
+        0
+      ],
+      "repeat_times": 1,
+      "autoscroll": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "id": "foreground_bushes_branches",
+          "node": "Slot_foreground_bushes",
+          "file": "l05_foreground/foreground_bushes_branches_2240x360.png",
+          "size": [
+            2240,
+            360
+          ],
+          "position": [
+            0,
+            0
+          ],
+          "origin": "top_left"
+        }
+      ]
+    },
+    {
+      "id": "l06_light_fog",
+      "title": "⑦ 光效/雾：薄雾、月光束、萤火（视差 0.80，水平可平铺并缓慢漂移）",
+      "node": "ParallaxLayers/L06_LightFog",
+      "kind": "parallax2d",
+      "scroll_scale": [
+        0.8,
+        0.8
+      ],
+      "z_index": 60,
+      "repeat_size": [
+        1664,
+        0
+      ],
+      "repeat_times": 2,
+      "autoscroll": [
+        6.0,
+        0.0
+      ],
+      "slots": [
+        {
+          "id": "fog_mist_beams_fireflies",
+          "node": "Slot_fog_mist",
+          "file": "l06_light_fog/fog_mist_beams_fireflies_1664x360.png",
+          "size": [
+            1664,
+            360
+          ],
+          "position": [
+            0,
+            0
+          ],
+          "origin": "top_left"
+        }
+      ]
+    }
+  ]
+}

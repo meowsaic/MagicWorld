@@ -11,10 +11,10 @@ config_version=5
 [application]
 
 config/name="MagicWorld · 第三幅挂毯之后"
-config/description="《第三幅挂毯之后》垂直切片 P0（Godot 4.3 · 烛影石堡资产包 v2.1 + 切片新增资产 v1.0）"
+config/description="MagicWorld 像素项目（Godot 4.8 · 640×360 整数缩放）：垂直切片《第三幅挂毯之后》+ 独立新场景「城堡外场地」scenes/castle_grounds.tscn"
 run/main_scene="res://scenes/slice/slice_root.tscn"
 config/quit_on_go_back=false
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.0901961, 0.12549, 0.219608, 1)
 boot_splash/show_image=false
 
@@ -33,6 +33,7 @@ window/size/viewport_height=360
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
 window/stretch/scale_mode="integer"
 
 [input]

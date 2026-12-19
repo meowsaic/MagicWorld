@@ -1,0 +1,383 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/castle_grounds/castle_grounds.gd" id="1_hpeld"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l00_far_sky/sky_night_stars_moon_720x360.png" id="2_25nfx"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l00_far_sky/far_castle_towers_896x360.png" id="3_7or1a"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l01_mid_wall_bridge/mid_wall_watchtowers_bridge_1280x360.png" id="4_7h8ht"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l05_foreground/foreground_bushes_branches_2240x360.png" id="5_u6rhi"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l06_light_fog/fog_mist_beams_fireflies_1664x360.png" id="6_yuxv4"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l02_ground/ground_lawn_1920x116.png" id="7_epbdw"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l02_ground/ground_stream_160x116.png" id="8_c07as"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l02_ground/ground_path_1920x64.png" id="9_uavos"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l02_ground/ground_bridge_deck_200x60.png" id="10_mryyn"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_tree_night_96x140.png" id="11_02s61"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_gatehouse_208x168.png" id="12_acypm"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_hedge_96x46.png" id="13_45jd4"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_low_stone_wall_128x34.png" id="14_baduu"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_bridge_railing_back_200x28.png" id="15_ljjhk"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_lamppost_20x72.png" id="16_1vslx"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_lamp_glow_64x64.png" id="17_lwfqk"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l03_props/prop_bridge_railing_front_200x42.png" id="18_kj64p"]
+[ext_resource type="Script" path="res://scripts/castle_grounds/player_placeholder.gd" id="19_ufccj"]
+[ext_resource type="Texture2D" path="res://assets/castle_grounds/l04_character/char_apprentice_walk_4f_32x48.png" id="20_xv3kg"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_s3vpn"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xkryy"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_i4nbs"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_15qe0"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6facm"]
+blend_mode = 1
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_1ol2p"]
+blend_mode = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xmrs8"]
+size = Vector2(14, 8)
+
+[node name="CastleGrounds" type="Node2D" unique_id=1313234529]
+script = ExtResource("1_hpeld")
+
+[node name="ParallaxLayers" type="Node2D" parent="." unique_id=764125322]
+
+[node name="L00_FarSky" type="Node2D" parent="ParallaxLayers" unique_id=10099327]
+
+[node name="L00a_Sky" type="Parallax2D" parent="ParallaxLayers/L00_FarSky" unique_id=270178866]
+z_index = -100
+scroll_scale = Vector2(0.05, 0.05)
+
+[node name="Slot_sky_night" type="Sprite2D" parent="ParallaxLayers/L00_FarSky/L00a_Sky" unique_id=193367474]
+texture_filter = 1
+texture = ExtResource("2_25nfx")
+centered = false
+
+[node name="L00b_FarCastle" type="Parallax2D" parent="ParallaxLayers/L00_FarSky" unique_id=1189480130]
+z_index = -95
+scroll_scale = Vector2(0.15, 0.15)
+
+[node name="Slot_far_castle_towers" type="Sprite2D" parent="ParallaxLayers/L00_FarSky/L00b_FarCastle" unique_id=1689459417]
+texture_filter = 1
+texture = ExtResource("3_7or1a")
+centered = false
+
+[node name="L01_MidWallBridge" type="Parallax2D" parent="ParallaxLayers" unique_id=1035515939]
+z_index = -80
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Slot_mid_wall_bridge" type="Sprite2D" parent="ParallaxLayers/L01_MidWallBridge" unique_id=729158559]
+texture_filter = 1
+texture = ExtResource("4_7h8ht")
+centered = false
+
+[node name="L05_Foreground" type="Parallax2D" parent="ParallaxLayers" unique_id=209759755]
+z_index = 50
+scroll_scale = Vector2(1.25, 1.25)
+
+[node name="Slot_foreground_bushes" type="Sprite2D" parent="ParallaxLayers/L05_Foreground" unique_id=1819169456]
+texture_filter = 1
+texture = ExtResource("5_u6rhi")
+centered = false
+
+[node name="L06_LightFog" type="Parallax2D" parent="ParallaxLayers" unique_id=1093176444]
+z_index = 60
+scroll_scale = Vector2(0.8, 0.8)
+repeat_size = Vector2(1664, 0)
+autoscroll = Vector2(6, 0)
+repeat_times = 2
+
+[node name="Slot_fog_mist" type="Sprite2D" parent="ParallaxLayers/L06_LightFog" unique_id=1743327399]
+texture_filter = 1
+texture = ExtResource("6_yuxv4")
+centered = false
+
+[node name="Ground" type="Node2D" parent="." unique_id=1712800547]
+z_index = -10
+
+[node name="Slot_ground_lawn" type="Sprite2D" parent="Ground" unique_id=1283444056]
+texture_filter = 1
+position = Vector2(0, 244)
+texture = ExtResource("7_epbdw")
+centered = false
+
+[node name="Slot_ground_stream" type="Sprite2D" parent="Ground" unique_id=575953900]
+texture_filter = 1
+position = Vector2(1016, 244)
+texture = ExtResource("8_c07as")
+centered = false
+
+[node name="Slot_ground_path" type="Sprite2D" parent="Ground" unique_id=1513190158]
+texture_filter = 1
+position = Vector2(0, 268)
+texture = ExtResource("9_uavos")
+centered = false
+
+[node name="Slot_ground_bridge_deck" type="Sprite2D" parent="Ground" unique_id=672087409]
+texture_filter = 1
+position = Vector2(988, 266)
+texture = ExtResource("10_mryyn")
+centered = false
+
+[node name="World_YSort" type="Node2D" parent="." unique_id=733792590]
+y_sort_enabled = true
+
+[node name="Prop_tree_01" type="Sprite2D" parent="World_YSort" unique_id=497692385]
+texture_filter = 1
+position = Vector2(72, 282)
+texture = ExtResource("11_02s61")
+centered = false
+offset = Vector2(-48, -140)
+
+[node name="Prop_tree_02" type="Sprite2D" parent="World_YSort" unique_id=954149012]
+texture_filter = 1
+position = Vector2(430, 276)
+texture = ExtResource("11_02s61")
+centered = false
+offset = Vector2(-48, -140)
+flip_h = true
+
+[node name="Prop_tree_03" type="Sprite2D" parent="World_YSort" unique_id=253673692]
+texture_filter = 1
+position = Vector2(1452, 278)
+texture = ExtResource("11_02s61")
+centered = false
+offset = Vector2(-48, -140)
+
+[node name="Prop_tree_04" type="Sprite2D" parent="World_YSort" unique_id=2057115949]
+texture_filter = 1
+position = Vector2(1892, 286)
+texture = ExtResource("11_02s61")
+centered = false
+offset = Vector2(-48, -140)
+flip_h = true
+
+[node name="Prop_gatehouse_01" type="Sprite2D" parent="World_YSort" unique_id=1506064525]
+texture_filter = 1
+position = Vector2(1730, 290)
+texture = ExtResource("12_acypm")
+centered = false
+offset = Vector2(-104, -168)
+
+[node name="Prop_hedge_01" type="Sprite2D" parent="World_YSort" unique_id=1640419123]
+texture_filter = 1
+position = Vector2(300, 274)
+texture = ExtResource("13_45jd4")
+centered = false
+offset = Vector2(-48, -46)
+
+[node name="Prop_hedge_02" type="Sprite2D" parent="World_YSort" unique_id=158641307]
+texture_filter = 1
+position = Vector2(620, 276)
+texture = ExtResource("13_45jd4")
+centered = false
+offset = Vector2(-48, -46)
+flip_h = true
+
+[node name="Prop_hedge_03" type="Sprite2D" parent="World_YSort" unique_id=1563475509]
+texture_filter = 1
+position = Vector2(716, 336)
+texture = ExtResource("13_45jd4")
+centered = false
+offset = Vector2(-48, -46)
+flip_h = true
+
+[node name="Prop_hedge_04" type="Sprite2D" parent="World_YSort" unique_id=113606998]
+texture_filter = 1
+position = Vector2(1364, 274)
+texture = ExtResource("13_45jd4")
+centered = false
+offset = Vector2(-48, -46)
+
+[node name="Prop_hedge_05" type="Sprite2D" parent="World_YSort" unique_id=1211567592]
+texture_filter = 1
+position = Vector2(1470, 338)
+texture = ExtResource("13_45jd4")
+centered = false
+offset = Vector2(-48, -46)
+flip_h = true
+
+[node name="Prop_hedge_06" type="Sprite2D" parent="World_YSort" unique_id=1079971304]
+texture_filter = 1
+position = Vector2(62, 332)
+texture = ExtResource("13_45jd4")
+centered = false
+offset = Vector2(-48, -46)
+
+[node name="Prop_lowwall_01" type="Sprite2D" parent="World_YSort" unique_id=92853632]
+texture_filter = 1
+position = Vector2(150, 270)
+texture = ExtResource("14_baduu")
+centered = false
+offset = Vector2(-64, -34)
+
+[node name="Prop_lowwall_02" type="Sprite2D" parent="World_YSort" unique_id=924238714]
+texture_filter = 1
+position = Vector2(520, 270)
+texture = ExtResource("14_baduu")
+centered = false
+offset = Vector2(-64, -34)
+flip_h = true
+
+[node name="Prop_lowwall_03" type="Sprite2D" parent="World_YSort" unique_id=1928149060]
+texture_filter = 1
+position = Vector2(850, 272)
+texture = ExtResource("14_baduu")
+centered = false
+offset = Vector2(-64, -34)
+
+[node name="Prop_lowwall_04" type="Sprite2D" parent="World_YSort" unique_id=1286669117]
+texture_filter = 1
+position = Vector2(376, 340)
+texture = ExtResource("14_baduu")
+centered = false
+offset = Vector2(-64, -34)
+flip_h = true
+
+[node name="Prop_lowwall_05" type="Sprite2D" parent="World_YSort" unique_id=1773282795]
+texture_filter = 1
+position = Vector2(1218, 340)
+texture = ExtResource("14_baduu")
+centered = false
+offset = Vector2(-64, -34)
+
+[node name="Prop_lowwall_06" type="Sprite2D" parent="World_YSort" unique_id=473807357]
+texture_filter = 1
+position = Vector2(1580, 340)
+texture = ExtResource("14_baduu")
+centered = false
+offset = Vector2(-64, -34)
+flip_h = true
+
+[node name="Prop_bridge_rail_back" type="Sprite2D" parent="World_YSort" unique_id=1485446345]
+texture_filter = 1
+position = Vector2(1088, 278)
+texture = ExtResource("15_ljjhk")
+centered = false
+offset = Vector2(-100, -28)
+
+[node name="Prop_lamppost_01" type="Node2D" parent="World_YSort" unique_id=1257856042]
+position = Vector2(196, 322)
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Prop_lamppost_01" unique_id=2039069740]
+texture_filter = 1
+texture = ExtResource("16_1vslx")
+centered = false
+offset = Vector2(-10, -72)
+
+[node name="Glow" type="Sprite2D" parent="World_YSort/Prop_lamppost_01" unique_id=1833708473]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_s3vpn")
+position = Vector2(0, -57)
+texture = ExtResource("17_lwfqk")
+
+[node name="Prop_lamppost_02" type="Node2D" parent="World_YSort" unique_id=1197205382]
+position = Vector2(478, 280)
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Prop_lamppost_02" unique_id=1590818084]
+texture_filter = 1
+texture = ExtResource("16_1vslx")
+centered = false
+offset = Vector2(-10, -72)
+
+[node name="Glow" type="Sprite2D" parent="World_YSort/Prop_lamppost_02" unique_id=2079583917]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_xkryy")
+position = Vector2(0, -57)
+texture = ExtResource("17_lwfqk")
+
+[node name="Prop_lamppost_03" type="Node2D" parent="World_YSort" unique_id=767689991]
+position = Vector2(936, 282)
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Prop_lamppost_03" unique_id=148576023]
+texture_filter = 1
+texture = ExtResource("16_1vslx")
+centered = false
+offset = Vector2(-10, -72)
+
+[node name="Glow" type="Sprite2D" parent="World_YSort/Prop_lamppost_03" unique_id=460509768]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_i4nbs")
+position = Vector2(0, -57)
+texture = ExtResource("17_lwfqk")
+
+[node name="Prop_lamppost_04" type="Node2D" parent="World_YSort" unique_id=1783098830]
+position = Vector2(1236, 322)
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Prop_lamppost_04" unique_id=826810809]
+texture_filter = 1
+texture = ExtResource("16_1vslx")
+centered = false
+offset = Vector2(-10, -72)
+
+[node name="Glow" type="Sprite2D" parent="World_YSort/Prop_lamppost_04" unique_id=1910170479]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_15qe0")
+position = Vector2(0, -57)
+texture = ExtResource("17_lwfqk")
+
+[node name="Prop_lamppost_05" type="Node2D" parent="World_YSort" unique_id=1271158927]
+position = Vector2(1556, 282)
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Prop_lamppost_05" unique_id=1684016000]
+texture_filter = 1
+texture = ExtResource("16_1vslx")
+centered = false
+offset = Vector2(-10, -72)
+
+[node name="Glow" type="Sprite2D" parent="World_YSort/Prop_lamppost_05" unique_id=287061381]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_6facm")
+position = Vector2(0, -57)
+texture = ExtResource("17_lwfqk")
+
+[node name="Prop_lamppost_06" type="Node2D" parent="World_YSort" unique_id=1839987125]
+position = Vector2(1856, 324)
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Prop_lamppost_06" unique_id=1796124399]
+texture_filter = 1
+texture = ExtResource("16_1vslx")
+centered = false
+offset = Vector2(-10, -72)
+
+[node name="Glow" type="Sprite2D" parent="World_YSort/Prop_lamppost_06" unique_id=727569507]
+texture_filter = 1
+material = SubResource("CanvasItemMaterial_1ol2p")
+position = Vector2(0, -57)
+texture = ExtResource("17_lwfqk")
+
+[node name="Prop_bridge_rail_front" type="Sprite2D" parent="World_YSort" unique_id=1330191622]
+texture_filter = 1
+position = Vector2(1088, 328)
+texture = ExtResource("18_kj64p")
+centered = false
+offset = Vector2(-100, -42)
+
+[node name="Player" type="CharacterBody2D" parent="World_YSort" unique_id=678695932]
+position = Vector2(150, 300)
+motion_mode = 1
+script = ExtResource("19_ufccj")
+
+[node name="Sprite" type="Sprite2D" parent="World_YSort/Player" unique_id=285293681]
+texture_filter = 1
+texture = ExtResource("20_xv3kg")
+centered = false
+offset = Vector2(-16, -48)
+hframes = 4
+
+[node name="FootShape" type="CollisionShape2D" parent="World_YSort/Player" unique_id=1351482302]
+position = Vector2(0, -4)
+shape = SubResource("RectangleShape2D_xmrs8")
+
+[node name="Camera2D" type="Camera2D" parent="World_YSort/Player" unique_id=1353698991]
+limit_left = 0
+limit_top = 0
+limit_right = 1920
+limit_bottom = 360
+position_smoothing_enabled = true
+position_smoothing_speed = 6.0
