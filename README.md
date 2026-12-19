@@ -21,7 +21,7 @@ Godot 4.3 垂直切片：4 段连续场景、3 个咒语卡点、诺拉对话、
 # 直接运行（主场景已切到 res://scenes/slice/slice_root.tscn）
 godot --path .
 
-# 若首次解压后资源尚未导入（zip 已附 .godot 缓存，一般无需此步）
+# 首次克隆/解压后若资源尚未导入（仓库不含 .godot 缓存），先执行导入
 godot --headless --path . --import
 godot --path .
 ```
